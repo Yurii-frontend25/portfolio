@@ -52,7 +52,6 @@
 .logo {
 	position: relative;
 	z-index: 105;
-	// flex: 0 1 toRem(345);
 	max-width: toRem(345);
 	&__link {
 		&:focus-visible {
@@ -190,6 +189,9 @@
 			color: $grey16;
 			& + .menu__button {
 				color: $grey16;
+			}
+			@media (max-width: toEm($tablet)) {
+				color: $grey2;
 			}
 		}
 	}

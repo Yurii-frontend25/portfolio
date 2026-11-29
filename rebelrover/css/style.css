@@ -7109,6 +7109,11 @@ body {
 .menu__link--current + .menu__button {
   color: #c4c4c4;
 }
+@media (max-width: 61.99875em) {
+  .menu__link--current {
+    color: #343434;
+  }
+}
 .menu__button {
   position: relative;
   z-index: 5;
