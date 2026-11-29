@@ -522,6 +522,7 @@
 .form-section {
 	max-width: toRem(812);
 	width: 100%;
+	border: 1px solid red;
 	// .form-section__body
 	&__body {
 		> * {

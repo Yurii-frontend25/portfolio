@@ -238,22 +238,6 @@ body {
           flex-grow: 1;
 }
 
-main > *:not(.hero),
-footer {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 500px;
-}
-
-.swiper {
-  overflow: hidden;
-}
-
-.swiper-wrapper {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-}
-
 @media (min-width: 87.5em) {
   .page__hero {
     margin-bottom: 178px;
@@ -1403,6 +1387,21 @@ footer {
     padding-top: 40px;
   }
 }
+@media (min-width: 87.5em) {
+  .page__why {
+    margin-bottom: 66px;
+  }
+}
+@media (min-width: 20em) and (max-width: 87.5em) {
+  .page__why {
+    margin-bottom: clamp( 10px , -6.5925925926px  +  5.1851851852vw , 66px );
+  }
+}
+@media (max-width: 20em) {
+  .page__why {
+    margin-bottom: 10px;
+  }
+}
 
 .why {
   position: relative;
@@ -1539,12 +1538,12 @@ footer {
 }
 @media (min-width: 20em) and (max-width: 87.5em) {
   .why__wrapper {
-    padding-bottom: clamp( 40px , 14.5185185185px  +  7.962962963vw , 126px );
+    padding-bottom: clamp( 30px , 1.5555555556px  +  8.8888888889vw , 126px );
   }
 }
 @media (max-width: 20em) {
   .why__wrapper {
-    padding-bottom: 40px;
+    padding-bottom: 30px;
   }
 }
 .why__slide {
@@ -1578,6 +1577,16 @@ footer {
   display: -ms-flexbox;
   display: flex;
   height: 100%;
+  -webkit-box-shadow: 0rem 0.5rem 3.75rem rgba(0, 0, 0, 0.15);
+          box-shadow: 0rem 0.5rem 3.75rem rgba(0, 0, 0, 0.15);
+  border-radius: 0.625rem;
+  background-color: #fff;
+}
+@media (max-width: 29.99875em) {
+  .item-why {
+    -webkit-box-shadow: 0rem 0.25rem 1.875rem rgba(0, 0, 0, 0.15);
+            box-shadow: 0rem 0.25rem 1.875rem rgba(0, 0, 0, 0.15);
+  }
 }
 .item-why__body {
   display: -webkit-box;
@@ -1588,10 +1597,6 @@ footer {
       -ms-flex-direction: column;
           flex-direction: column;
   width: 100%;
-  border-radius: 0.625rem;
-  background-color: #fff;
-  -webkit-box-shadow: 0rem 0.5rem 3.75rem rgba(0, 0, 0, 0.15);
-          box-shadow: 0rem 0.5rem 3.75rem rgba(0, 0, 0, 0.15);
 }
 @media (min-width: 87.5em) {
   .item-why__body {
@@ -5225,6 +5230,7 @@ footer {
 .form-section {
   max-width: 50.75rem;
   width: 100%;
+  border: 1px solid red;
 }
 .form-section__body > *:not(:last-child) {
   margin-bottom: 0.625rem;
@@ -6252,8 +6258,12 @@ footer {
   -webkit-box-pack: center;
       -ms-flex-pack: center;
           justify-content: center;
-  will-change: transform;
   text-align: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
 }
 .btn:focus-visible {
   outline: none;
@@ -6267,6 +6277,16 @@ footer {
     width: 100%;
     border: 0.0625rem solid rgba(0, 0, 0, 0.5);
     line-height: 1;
+  }
+}
+@media (any-hover: hover) and (any-pointer: fine) {
+  .btn:hover {
+    -webkit-transform: translate(0, 0.125rem);
+        -ms-transform: translate(0, 0.125rem);
+            transform: translate(0, 0.125rem);
+    background-color: #343434;
+    -webkit-box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12), 0 12px 24px rgba(0, 0, 0, 0.16);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12), 0 12px 24px rgba(0, 0, 0, 0.16);
   }
 }
 .btn--contact-form {
@@ -6516,16 +6536,6 @@ footer {
     padding-block: 10px;
   }
 }
-@media (any-hover: hover) and (any-pointer: fine) {
-  .btn:hover {
-    -webkit-transform: translate(0, 0.125rem);
-        -ms-transform: translate(0, 0.125rem);
-            transform: translate(0, 0.125rem);
-    background-color: #343434;
-    -webkit-box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12), 0 12px 24px rgba(0, 0, 0, 0.16);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12), 0 12px 24px rgba(0, 0, 0, 0.16);
-  }
-}
 
 .form__item {
   -webkit-box-flex: 1;
@@ -6681,8 +6691,10 @@ footer {
   border-radius: 1.6875rem;
   line-height: 1.7;
   color: #dfdfdf;
-  -webkit-transition: background-color 0.3s ease, color 0.3s ease;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-transition: background-color 0.3s ease, color 0.3s ease, -webkit-box-shadow 0.3s ease;
+  transition: background-color 0.3s ease, color 0.3s ease, -webkit-box-shadow 0.3s ease;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, -webkit-box-shadow 0.3s ease;
 }
 .form__button:focus-visible {
   outline: 0.125rem solid #000;
@@ -6691,6 +6703,8 @@ footer {
 @media (any-hover: hover) and (any-pointer: fine) {
   .form__button:hover {
     background-color: #343434;
+    -webkit-box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12), 0 12px 24px rgba(0, 0, 0, 0.16);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12), 0 12px 24px rgba(0, 0, 0, 0.16);
   }
 }
 @media (max-width: 25em) {

@@ -632,6 +632,7 @@
 	// .page__why
 	&__why {
 		@include adaptiveValue("padding-top", 56, 40);
+		@include adaptiveValue("margin-bottom", 66, 10);
 	}
 }
 .why {
@@ -709,7 +710,7 @@
 	}
 	// .why__wrapper
 	&__wrapper {
-		@include adaptiveValue("padding-bottom", 126, 40);
+		@include adaptiveValue("padding-bottom", 126, 30);
 	}
 	// .why__slide
 	&__slide {
@@ -741,13 +742,16 @@
 .item-why {
 	display: flex;
 	height: 100%;
+	box-shadow: toRem(0) toRem(8) toRem(60) rgba(0, 0, 0, 0.15);
+	border-radius: toRem(10);
+	background-color: $white;
+	@media (max-width: toEm($mobileSmall)) {
+		box-shadow: toRem(0) toRem(4) toRem(30) rgba(0, 0, 0, 0.15);
+	}
 	&__body {
 		display: flex;
 		flex-direction: column;
 		width: 100%;
-		border-radius: toRem(10);
-		background-color: $white;
-		box-shadow: toRem(0) toRem(8) toRem(60) rgba(0, 0, 0, 0.15);
 		@include adaptiveValue("padding-bottom", 70, 10);
 		@include adaptiveValue("padding-top", 44, 10);
 		@include adaptiveValue("padding-left", 22, 10);

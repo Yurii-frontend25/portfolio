@@ -35,14 +35,14 @@ body {
 	flex-grow: 1;
 }
 // =======================================================================================================================
-main > *:not(.hero),
-footer {
-	content-visibility: auto;
-	contain-intrinsic-size: auto 500px;
-}
-.swiper {
-	overflow: hidden;
-}
-.swiper-wrapper {
-	display: flex;
-}
+// main > *:not(.hero),
+// footer {
+// 	content-visibility: auto;
+// 	contain-intrinsic-size: auto 500px;
+// }
+// .swiper {
+// 	overflow: hidden;
+// }
+// .swiper-wrapper {
+// 	display: flex;
+// }

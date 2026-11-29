@@ -7,6 +7,7 @@
 	flex-direction: column;
 	align-items: center;
 	text-align: center;
+
 	&--explore {
 		.block-head__title {
 			max-width: toRem(756);
@@ -125,15 +126,15 @@
 		box-shadow 0.3s ease;
 	display: flex;
 	justify-content: center;
-	will-change: transform;
 	text-align: center;
+	align-items: center;
+	flex-shrink: 0;
 	&:focus-visible {
 		outline: none;
 		box-shadow:
 			0 0 0 toRem(2) $white,
 			0 0 0 toRem(4) $black;
 	}
-
 	@media (max-width: toEm($mobile)) {
 		color: $black;
 		background-color: transparent;
@@ -141,6 +142,16 @@
 		border: toRem(1) solid rgba($black, 0.5);
 		line-height: 1;
 	}
+	@media (any-hover: hover) and (any-pointer: fine) {
+		&:hover {
+			transform: translate(0, toRem(2));
+			background-color: $grey2;
+			box-shadow:
+				0 4px 8px rgba(0, 0, 0, 0.12),
+				0 12px 24px rgba(0, 0, 0, 0.16);
+		}
+	}
+
 	&--contact-form {
 		align-self: center;
 		@include adaptiveValue("font-size", 32, 16);
@@ -182,15 +193,6 @@
 		@include adaptiveValue("font-size", 24, 16);
 		@include adaptiveValue("padding-inline", 36.9, 20);
 		@include adaptiveValue("padding-block", 17, 10);
-	}
-	@media (any-hover: hover) and (any-pointer: fine) {
-		&:hover {
-			transform: translate(0, toRem(2));
-			background-color: $grey2;
-			box-shadow:
-				0 4px 8px rgba(0, 0, 0, 0.12),
-				0 12px 24px rgba(0, 0, 0, 0.16);
-		}
 	}
 }
 // =======================================================================================================================
@@ -235,7 +237,8 @@
 		color: $grey7;
 		transition:
 			background-color 0.3s ease,
-			color 0.3s ease;
+			color 0.3s ease,
+			box-shadow 0.3s ease;
 		&:focus-visible {
 			outline: toRem(2) solid $black;
 			outline-offset: toRem(3);
@@ -243,6 +246,9 @@
 		@media (any-hover: hover) and (any-pointer: fine) {
 			&:hover {
 				background-color: $grey2;
+				box-shadow:
+					0 4px 8px rgba(0, 0, 0, 0.12),
+					0 12px 24px rgba(0, 0, 0, 0.16);
 			}
 		}
 		@media (max-width: toEm(400)) {
