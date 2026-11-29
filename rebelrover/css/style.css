@@ -1097,20 +1097,6 @@ body {
     opacity: 0.5;
   }
 }
-.explore__slide.swiper-slide .item-explore__body {
-  opacity: 0;
-  visibility: hidden;
-  padding-bottom: 0;
-  padding-top: 0;
-}
-.explore__slide.swiper-slide .item-explore__quote {
-  opacity: 0;
-  visibility: hidden;
-}
-.explore__slide.swiper-slide .item-explore__figure {
-  display: grid;
-  grid-template-rows: 22.5625rem 0fr;
-}
 @media (width < 60.0625em) {
   .explore__slide.swiper-slide-active {
     opacity: 1;
@@ -1173,24 +1159,26 @@ body {
 }
 .item-explore {
   position: relative;
-  -webkit-transition: -webkit-box-shadow 0.3s ease;
-  transition: -webkit-box-shadow 0.3s ease;
-  transition: box-shadow 0.3s ease;
-  transition: box-shadow 0.3s ease, -webkit-box-shadow 0.3s ease;
+  -webkit-transition: -webkit-box-shadow 0.5s ease;
+  transition: -webkit-box-shadow 0.5s ease;
+  transition: box-shadow 0.5s ease;
+  transition: box-shadow 0.5s ease, -webkit-box-shadow 0.5s ease;
 }
 .item-explore__figure {
   width: 100%;
-  -webkit-transition: grid-template-rows 0.3s ease;
-  transition: grid-template-rows 0.3s ease;
-  transition: grid-template-rows 0.3s ease, -ms-grid-rows 0.3s ease;
+  -webkit-transition: grid-template-rows 0.5s ease;
+  transition: grid-template-rows 0.5s ease;
+  transition: grid-template-rows 0.5s ease, -ms-grid-rows 0.5s ease;
+  display: grid;
+  grid-template-rows: 22.5625rem 0fr;
 }
 .item-explore__wrapper {
   position: relative;
   z-index: 1;
   border-radius: 0.625rem;
   overflow: hidden;
-  -webkit-transition: border-radius 0.3s ease;
-  transition: border-radius 0.3s ease;
+  -webkit-transition: border-radius 0.5s ease;
+  transition: border-radius 0.5s ease;
 }
 .item-explore__picture {
   display: block;
@@ -1205,23 +1193,19 @@ body {
 .item-explore__body {
   padding-right: 1.1875rem;
   padding-left: 0.875rem;
+  padding-block: 0;
   background-color: #fff;
   border-bottom-left-radius: 0.625rem;
   border-bottom-right-radius: 0.625rem;
   min-height: 0;
   overflow: hidden;
-  -webkit-transition: padding 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
-  transition: padding 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+  visibility: hidden;
+  -webkit-transition: padding-block 0.5s ease, opacity 0.3s ease, visibility 0.3s ease;
+  transition: padding-block 0.5s ease, opacity 0.3s ease, visibility 0.3s ease;
 }
 .item-explore__link {
   -webkit-transition: color 0.3s ease;
   transition: color 0.3s ease;
-}
-.item-explore__link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
 }
 @media (any-hover: hover) and (any-pointer: fine) {
   .item-explore__link:hover {
@@ -1338,6 +1322,8 @@ body {
   }
 }
 .item-explore__quote {
+  opacity: 0;
+  visibility: hidden;
   -webkit-transition: opacity 0.3s ease, visibility 0.3s ease;
   transition: opacity 0.3s ease, visibility 0.3s ease;
 }

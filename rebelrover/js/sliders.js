@@ -7,7 +7,6 @@ function initSliders() {
 		new Swiper('.explore__slider', {
 			centeredSlides: true,
 			loop: true,
-			roundLengths: true,
 			observer: true,
 			observeParents: true,
 			speed: 500,

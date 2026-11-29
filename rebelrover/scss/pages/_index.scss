@@ -465,20 +465,6 @@
 			@media (width < toEm(961)) {
 				opacity: 0.5;
 			}
-			.item-explore__body {
-				opacity: 0;
-				visibility: hidden;
-				padding-bottom: 0;
-				padding-top: 0;
-			}
-			.item-explore__quote {
-				opacity: 0;
-				visibility: hidden;
-			}
-			.item-explore__figure {
-				display: grid;
-				grid-template-rows: toRem(361) 0fr;
-			}
 		}
 		&.swiper-slide-active {
 			@media (width < toEm(961)) {
@@ -518,11 +504,13 @@
 }
 .item-explore {
 	position: relative;
-	transition: box-shadow 0.3s ease;
+	transition: box-shadow 0.5s ease;
 	// .item-explore__figure
 	&__figure {
 		width: 100%;
-		transition: grid-template-rows 0.3s ease;
+		transition: grid-template-rows 0.5s ease;
+		display: grid;
+		grid-template-rows: toRem(361) 0fr;
 	}
 	// .item-explore__wrapper
 	&__wrapper {
@@ -530,7 +518,7 @@
 		z-index: 1;
 		border-radius: toRem(10);
 		overflow: hidden;
-		transition: border-radius 0.3s ease;
+		transition: border-radius 0.5s ease;
 	}
 	// .item-explore__picture
 	&__picture {
@@ -547,25 +535,27 @@
 	&__body {
 		padding-right: toRem(19);
 		padding-left: toRem(14);
+		padding-block: 0;
 		background-color: $white;
 		border-bottom-left-radius: toRem(10);
 		border-bottom-right-radius: toRem(10);
 		min-height: 0;
 		overflow: hidden;
+		visibility: hidden;
 		transition:
-			padding 0.3s ease,
+			padding-block 0.5s ease,
 			opacity 0.3s ease,
 			visibility 0.3s ease;
 	}
 	// .item-explore__link
 	&__link {
 		transition: color 0.3s ease;
-		&::after {
-			content: "";
-			position: absolute;
-			inset: 0;
-			z-index: 3;
-		}
+		// &::after {
+		// 	content: "";
+		// 	position: absolute;
+		// 	inset: 0;
+		// 	z-index: 3;
+		// }
 		@media (any-hover: hover) and (any-pointer: fine) {
 			&:hover {
 				color: $grey3;
@@ -616,6 +606,8 @@
 		border: toRem(1) solid $grey13;
 		@include adaptiveValue("width", 80, 46);
 		@include adaptiveValue("height", 76, 42);
+		opacity: 0;
+		visibility: hidden;
 		transition:
 			opacity 0.3s ease,
 			visibility 0.3s ease;
