@@ -1150,7 +1150,6 @@ body {
   border-top-right-radius: 0.625rem;
 }
 .explore__slide.swiper-slide-active .item-explore__figure {
-  display: grid;
   grid-template-rows: 19.75rem 1fr;
 }
 .explore__slide.swiper-slide-active .item-explore__quote {
@@ -1165,12 +1164,12 @@ body {
   transition: box-shadow 0.5s ease, -webkit-box-shadow 0.5s ease;
 }
 .item-explore__figure {
+  display: grid;
+  grid-template-rows: 22.5625rem 0fr;
   width: 100%;
   -webkit-transition: grid-template-rows 0.5s ease;
   transition: grid-template-rows 0.5s ease;
   transition: grid-template-rows 0.5s ease, -ms-grid-rows 0.5s ease;
-  display: grid;
-  grid-template-rows: 22.5625rem 0fr;
 }
 .item-explore__wrapper {
   position: relative;
@@ -1206,6 +1205,12 @@ body {
 .item-explore__link {
   -webkit-transition: color 0.3s ease;
   transition: color 0.3s ease;
+}
+.item-explore__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
 }
 @media (any-hover: hover) and (any-pointer: fine) {
   .item-explore__link:hover {

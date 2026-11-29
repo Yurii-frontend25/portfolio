@@ -489,7 +489,6 @@
 				border-top-right-radius: toRem(10);
 			}
 			.item-explore__figure {
-				display: grid;
 				grid-template-rows: toRem(316) 1fr;
 			}
 			.item-explore__quote {
@@ -507,10 +506,10 @@
 	transition: box-shadow 0.5s ease;
 	// .item-explore__figure
 	&__figure {
-		width: 100%;
-		transition: grid-template-rows 0.5s ease;
 		display: grid;
 		grid-template-rows: toRem(361) 0fr;
+		width: 100%;
+		transition: grid-template-rows 0.5s ease;
 	}
 	// .item-explore__wrapper
 	&__wrapper {
@@ -550,12 +549,12 @@
 	// .item-explore__link
 	&__link {
 		transition: color 0.3s ease;
-		// &::after {
-		// 	content: "";
-		// 	position: absolute;
-		// 	inset: 0;
-		// 	z-index: 3;
-		// }
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: 3;
+		}
 		@media (any-hover: hover) and (any-pointer: fine) {
 			&:hover {
 				color: $grey3;
