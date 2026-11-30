@@ -7,16 +7,20 @@
 	flex-direction: column;
 	align-items: center;
 	text-align: center;
-
-	&--explore {
+	&--explore,
+	&--partners {
 		.block-head__title {
-			max-width: toRem(756);
 			&:not(:last-child) {
 				margin-bottom: toRem(20);
 			}
 		}
 		.block-head__descr {
 			max-width: toRem(630);
+		}
+	}
+	&--explore {
+		.block-head__title {
+			max-width: toRem(756);
 		}
 	}
 	// .block-head--start
@@ -39,7 +43,6 @@
 			0px 0px 10px rgba(0, 0, 0, 0.3),
 			0px 0px 25px rgba(0, 0, 0, 0.25);
 		.block-head__title {
-			color: inherit;
 			&:not(:last-child) {
 				margin-bottom: toRem(7);
 			}
@@ -48,25 +51,15 @@
 			color: inherit;
 		}
 	}
-	&--partners {
-		.block-head__title {
-			&:not(:last-child) {
-				margin-bottom: toRem(20);
-			}
-		}
-		.block-head__descr {
-			max-width: toRem(630);
-		}
-	}
 	&--get {
 		align-items: flex-start;
+		text-align: left;
 		.block-head__title {
 			&:not(:last-child) {
 				margin-bottom: toRem(10);
 			}
 		}
 		.block-head__descr {
-			text-align: left;
 			color: $grey2;
 		}
 	}
@@ -128,7 +121,6 @@
 	justify-content: center;
 	text-align: center;
 	align-items: center;
-	flex-shrink: 0;
 	&:focus-visible {
 		outline: none;
 		box-shadow:
@@ -151,9 +143,7 @@
 				0 12px 24px rgba(0, 0, 0, 0.16);
 		}
 	}
-
 	&--contact-form {
-		align-self: center;
 		@include adaptiveValue("font-size", 32, 16);
 		padding-block: toRem(7.5);
 		padding-inline: toRem(20);
@@ -167,27 +157,16 @@
 		@include adaptiveValue("padding-inline", 27.8, 20);
 		font-weight: 600;
 	}
-	&--popular {
+	&--block-top {
 		font-weight: 600;
-		align-self: flex-end;
 		@include adaptiveValue("padding-block", 13.5, 10);
-		@include adaptiveValue("padding-inline", 26.6, 20);
-		border-radius: toRem(30);
-	}
-	&--tips {
-		font-weight: 600;
-		@include adaptiveValue("margin-top", 40, 0);
-		@include adaptiveValue("padding-block", 13.5, 10);
-		@include adaptiveValue("padding-inline", 47.5, 20);
-		@media (max-width: toEm(816)) {
-			margin-top: 0;
-		}
+		@include adaptiveValue("padding-inline", 26, 20);
+		min-width: toRem(214);
 	}
 	&--columns-tips {
 		@include adaptiveValue("font-size", 24, 16);
 		@include adaptiveValue("padding-inline", 40, 20);
 		@include adaptiveValue("padding-block", 14, 10);
-		align-self: flex-start;
 	}
 	&--blog {
 		@include adaptiveValue("font-size", 24, 16);
@@ -203,13 +182,13 @@
 	}
 	// .form__input
 	&__input {
+		@include adaptiveValue("font-size", 20, 16);
 		padding-inline: toRem(8);
 		border-radius: toRem(30);
 		padding-block: toRem(8);
 		font-weight: 300;
 		color: $black;
 		&::placeholder {
-			@include adaptiveValue("font-size", 20, 16);
 			transition: opacity 0.3s ease;
 			color: $grey12;
 			font-weight: 500;
@@ -231,7 +210,7 @@
 		@include adaptiveValue("font-size", 20, 16);
 		@include adaptiveValue("padding-block", 10.5, 9.41);
 		padding-inline: toRem(23.5);
-		background-color: #000;
+		background-color: $black;
 		border-radius: toRem(27);
 		line-height: 1.7;
 		color: $grey7;
@@ -246,6 +225,7 @@
 		@media (any-hover: hover) and (any-pointer: fine) {
 			&:hover {
 				background-color: $grey2;
+				color: $white;
 				box-shadow:
 					0 4px 8px rgba(0, 0, 0, 0.12),
 					0 12px 24px rgba(0, 0, 0, 0.16);

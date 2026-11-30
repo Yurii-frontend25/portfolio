@@ -27,14 +27,22 @@
 	&__top {
 		display: flex;
 		flex-wrap: wrap;
-		justify-content: space-between;
 		gap: toRem(20);
+		align-items: flex-end;
+		justify-content: space-between;
 		&:not(:last-child) {
 			@include adaptiveValue("margin-bottom", 66, 30);
 		}
 	}
 	// .popular__title
 	&__title {
+		flex: 1 1 toRem(460);
+	}
+	// .popular__block-link
+	&__block-link {
+		display: flex;
+		justify-content: flex-end;
+		flex: 1 1 toRem(214);
 	}
 	// .popular__link
 	&__link {
@@ -64,23 +72,10 @@
 	&__anchor-image {
 		position: relative;
 		overflow: hidden;
-		// &:focus-visible {
-		// 	outline: none;
-		// 	&::after {
-		// 		content: "";
-		// 		position: absolute;
-		// 		inset: 0;
-		// 		pointer-events: none;
-		// 		z-index: 3;
-		// 		box-shadow:
-		// 			inset 0 0 0 toRem(4) $black,
-		// 			inset 0 0 0 toRem(7) $white;
-		// 	}
-		// }
 		@media (any-hover: hover) and (any-pointer: fine) {
 			&:hover {
 				.cards-popular__img {
-					transform: scale(1.01);
+					transform: scale(1.02);
 				}
 			}
 		}
@@ -208,16 +203,22 @@
 	&__top {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
+		gap: toRem(20);
+		align-items: flex-end;
 		justify-content: space-between;
-		column-gap: toRem(20);
-		row-gap: toRem(20);
 		&:not(:last-child) {
-			@include adaptiveValue("margin-bottom", 58, 30);
+			@include adaptiveValue("margin-bottom", 66, 30);
 		}
 	}
 	// .tips__title
 	&__title {
+		flex: 1 1 toRem(460);
+	}
+	// .tips__block-link
+	&__block-link {
+		display: flex;
+		justify-content: flex-end;
+		flex: 1 1 toRem(214);
 	}
 	// .tips__link
 	&__link {
@@ -417,5 +418,6 @@
 	}
 	// .columns-tips__link
 	&__link {
+		align-self: flex-start;
 	}
 }

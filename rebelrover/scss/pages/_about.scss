@@ -145,9 +145,15 @@
 	// .blockquote__icon
 	&__icon {
 		@include adaptiveValue("width", 81, 20, 0, $maxWidthContainer, $tablet);
-		@include adaptiveValue("height", 64, 16, 0, $maxWidthContainer, $tablet);
+		@include adaptiveValue("height", 65, 16, 0, $maxWidthContainer, $tablet);
 		&:not(:last-child) {
 			@include adaptiveValue("margin-bottom", 60, 15, 0, $maxWidthContainer, $tablet);
+		}
+		img {
+			aspect-ratio: auto;
+			height: 100%;
+			width: 100%;
+			object-fit: contain;
 		}
 	}
 	// .blockquote__content
