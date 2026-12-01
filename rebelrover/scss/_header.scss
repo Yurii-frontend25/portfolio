@@ -84,7 +84,7 @@
 			background-color: $white;
 			padding-inline: toRem(15);
 			padding-bottom: toRem(30);
-			@include adaptiveValue("padding-top", 150, 100);
+			@include adaptiveValue("padding-top", 150, 90);
 			transition: left 0.3s ease;
 			display: flex;
 			flex-direction: column;
@@ -97,7 +97,8 @@
 				@include adaptiveValue("min-height", 128, 70);
 				z-index: 102;
 				transition: left 0.3s ease;
-				background-color: steelblue;
+				background-color: $mobileMenuHead;
+				// steelblue
 			}
 			.menu-open &,
 			.menu-open &:before {

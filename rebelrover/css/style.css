@@ -6852,12 +6852,12 @@ body {
 }
 @media (max-width: 61.99875em) and (min-width: 20em) and (max-width: 87.5em) {
   .menu__body {
-    padding-top: clamp( 100px , 85.1851851852px  +  4.6296296296vw , 150px );
+    padding-top: clamp( 90px , 72.2222222222px  +  5.5555555556vw , 150px );
   }
 }
 @media (max-width: 61.99875em) and (max-width: 20em) {
   .menu__body {
-    padding-top: 100px;
+    padding-top: 90px;
   }
 }
 @media (max-width: 61.99875em) {
@@ -6870,7 +6870,7 @@ body {
     z-index: 102;
     -webkit-transition: left 0.3s ease;
     transition: left 0.3s ease;
-    background-color: steelblue;
+    background-color: #4682b4;
   }
 }
 @media (max-width: 61.99875em) and (min-width: 87.5em) {
