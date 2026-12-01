@@ -297,7 +297,7 @@
 	width: 100%;
 	display: flex;
 	flex-wrap: wrap;
-	border: toRem(1) solid #cbcaca;
+	border: toRem(1) solid $borderChoice;
 	border-radius: toRem(72);
 	box-shadow: toRem(0) toRem(20) toRem(35) rgba(0, 0, 0, 0.3);
 	row-gap: toRem(30);
@@ -323,7 +323,7 @@
 		column-gap: toRem(5);
 		@media (width < toEm(499)) {
 			padding: toRem(10);
-			border: toRem(1) solid #cbcaca;
+			border: toRem(1) solid $borderChoice;
 			box-shadow: toRem(0) toRem(20) toRem(35) rgba(0, 0, 0, 0.3);
 			border-radius: toRem(72);
 			background-color: $white;
