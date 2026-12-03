@@ -501,6 +501,7 @@
 	&__item {
 		display: flex;
 		flex-direction: column;
+
 		padding: toRem(23) toRem(25) toRem(40) toRem(25);
 		background: radial-gradient(50% 50% at 50% 50%, #433d60 0%, #211e2e 100%);
 		border-radius: toRem(40);
@@ -508,7 +509,7 @@
 		gap: toRem(5);
 		&.swiper-slide {
 			// Фікс для Chromium-браузерів (Edge, Chrome, Opera)
-			height: auto;
+			// height: auto;
 		}
 	}
 	// .cards__image
