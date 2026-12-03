@@ -9,10 +9,10 @@ function initSliders() {
 			loop: true,
 			observer: true,
 			observeParents: true,
-			speed: 500,
 			slidesPerView: 1,
 			slidesPerGroup: 1,
 			spaceBetween: 15,
+			initialSlide: 1,
 			navigation: {
 				nextEl: '.explore__arrow--next',
 				prevEl: '.explore__arrow--prev',
@@ -32,13 +32,13 @@ function initSliders() {
 				},
 			},
 		});
+
 	}
 
 	if (document.querySelector('.why__slider')) {
 		new Swiper('.why__slider', {
 			observer: true,
 			observeParents: true,
-			speed: 500,
 			slidesPerView: 1,
 			slidesPerGroup: 1,
 			spaceBetween: 15,
@@ -75,10 +75,10 @@ function initSliders() {
 		new Swiper('.testimonial__slider', {
 			observer: true,
 			observeParents: true,
-			speed: 500,
 			slidesPerGroup: 1,
 			spaceBetween: 15,
 			roundLengths: true,
+
 			navigation: {
 				nextEl: '.testimonial__arrow--next',
 				prevEl: '.testimonial__arrow--prev',
