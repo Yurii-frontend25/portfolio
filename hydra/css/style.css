@@ -1866,7 +1866,7 @@ label {
   display: -ms-flexbox;
   display: flex;
 }
-.cards__item {
+.cards__item.swiper-slide {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -2332,12 +2332,6 @@ label {
   }
 }
 .build__items {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
   counter-reset: item;
 }
 .build__item {
@@ -2359,6 +2353,9 @@ label {
 .build__step {
   border: 1.25rem solid rgba(13, 13, 13, 0.32);
   border-radius: 50%;
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
 }
 .build__step::before {
   display: -webkit-box;
