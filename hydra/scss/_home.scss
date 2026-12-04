@@ -488,17 +488,16 @@
 .cards {
 	// .cards__slider
 	&__slider {
-		@media (width <= toEm(1300)) {
+		&.swiper {
 			margin-inline: toRem(-15);
 			padding-inline: toRem(15);
 		}
 	}
 	// .cards__wrapper
 	&__wrapper {
-		display: flex;
 	}
 	// .cards__item
-	&__item {
+	&__slide {
 		&.swiper-slide {
 			// Фікс для Chromium-браузерів (Edge, Chrome, Opera)
 			// height: auto;
@@ -514,18 +513,21 @@
 	// .cards__image
 	&__image {
 		max-width: toRem(190);
-		aspect-ratio: 1;
 		margin-bottom: toRem(16);
-		padding: toRem(14);
-		background: rgba(14, 14, 14, 0.32);
 		border-radius: 50%;
+		overflow: hidden;
+		border: toRem(14) solid rgba(14, 14, 14, 0.32);
 		img {
-			border-radius: 50%;
 			width: 100%;
 			height: 100%;
 			object-fit: cover;
-			background: rgba(14, 14, 14, 0.32);
 		}
+	}
+	// .cards__picture
+	&__picture {
+		display: block;
+		height: 100%;
+		aspect-ratio: 1;
 	}
 	// .cards__heading
 	&__heading {
@@ -576,11 +578,11 @@
 		}
 		// .controls__arrow--prev
 		&--prev {
-			left: toRem(-10);
+			left: toRem(-6);
 		}
 		// .controls__arrow--next
 		&--next {
-			right: toRem(-10);
+			right: toRem(-6);
 			rotate: -180deg;
 		}
 		&--prev,
@@ -654,23 +656,29 @@
 	}
 	// .partners__slider
 	&__slider {
-		position: relative;
-		overflow: visible;
+		&.swiper {
+			position: relative;
+			overflow: visible;
+			padding-inline: toRem(15);
+			margin-inline: toRem(-15);
+		}
 	}
 	// .partners__wrapper
 	&__wrapper {
 	}
 	// .partners__slide
 	&__slide {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		@include adaptiveValue("height", 174, 115);
-		img {
-			width: auto;
-			max-width: 100%;
-			max-height: 100%;
-			object-fit: contain;
+		&.swiper-slide {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			@include adaptiveValue("height", 174, 115);
+			img {
+				width: auto;
+				max-width: 100%;
+				max-height: 100%;
+				object-fit: contain;
+			}
 		}
 	}
 	// .partners__controls
@@ -730,7 +738,6 @@
 		transform: translate(0, -50%);
 		border-radius: 50%;
 		border: toRem(11) solid rgba(14, 14, 14, 0.32);
-		// @include adaptiveValue("border-width", 11, 5);
 		pointer-events: auto;
 		// .controls-partners__arrow--prev
 		&--prev {
@@ -803,24 +810,28 @@
 	}
 	// .build__slider
 	&__slider {
-		position: relative;
-		@media (max-width: toEm(1200)) {
-			overflow: visible;
+		&.swiper {
+			position: relative;
+			@media (max-width: toEm(1200)) {
+				overflow: visible;
+			}
 		}
 	}
 	// .build__items
-	&__items {
-		// display: flex;
-		// align-items: center;
-		counter-reset: item;
+	&__wrapper {
+		&.swiper-wrapper {
+			counter-reset: item;
+		}
 	}
-	// .build__item
-	&__item {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		gap: toRem(25);
+	// .build__slide
+	&__slide {
+		&.swiper-slide {
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			gap: toRem(25);
+		}
 	}
 	// .build__step
 	&__step {
@@ -848,7 +859,7 @@
 		padding-left: toRem(35);
 		line-height: 1.2;
 		font-weight: 700;
-		max-width: toRem(200);
+		// max-width: toRem(200);
 		background: url("../img/build/arrow.svg") toRem(0) toRem(4) / toRem(27) toRem(22) no-repeat;
 		@media (max-width: toEm(390)) {
 			background: none;
@@ -879,11 +890,11 @@
 		pointer-events: auto;
 		// .controls-build__arrow--prev
 		&--prev {
-			left: toRem(-10);
+			left: toRem(-15);
 		}
 		// .controls-build__arrow--next
 		&--next {
-			right: toRem(-10);
+			right: toRem(-15);
 			transform: translate(0, -50%) rotate(-180deg);
 		}
 		&--next,
