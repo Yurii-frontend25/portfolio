@@ -3619,18 +3619,18 @@ body {
       -ms-flex-align: center;
           align-items: center;
 }
-@media (min-width: 87.5em) {
+@media (min-width: 85.625em) {
   .cards-popular__box {
     -webkit-column-gap: 56px;
        -moz-column-gap: 56px;
             column-gap: 56px;
   }
 }
-@media (min-width: 87.5em) and (max-width: 87.5em) {
+@media (min-width: 87.5em) and (max-width: 85.625em) {
   .cards-popular__box {
-    -webkit-column-gap: clamp( 10px , calc(-infinity)px  +  calc(infinity)vw , 56px );
-       -moz-column-gap: clamp( 10px , calc(-infinity)px  +  calc(infinity)vw , 56px );
-            column-gap: clamp( 10px , calc(-infinity)px  +  calc(infinity)vw , 56px );
+    -webkit-column-gap: clamp( 10px , 2156.6666666667px  +  -153.3333333333vw , 56px );
+       -moz-column-gap: clamp( 10px , 2156.6666666667px  +  -153.3333333333vw , 56px );
+            column-gap: clamp( 10px , 2156.6666666667px  +  -153.3333333333vw , 56px );
   }
 }
 @media (max-width: 87.5em) {
