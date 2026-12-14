@@ -31,11 +31,154 @@ if (header) {
 	toggleHeaderScroll();
 }
 // =================================================
-// Contacts slider
+// // Contacts slider
+// if (document.querySelector('.contacts__slider')) {
+// 	new Swiper('.contacts__slider', {
+// 		observer: true,
+// 		observeParents: true,
+// 		speed: 700,
+// 		spaceBetween: 10,
+// 		navigation: {
+// 			nextEl: '.controls-contacts__arrow--next',
+// 			prevEl: '.controls-contacts__arrow--prev',
+// 		},
+// 		keyboard: {
+// 			enabled: true,
+// 		},
+// 		breakpoints: {
+// 			320: {
+// 				slidesPerView: 1,
+// 				allowTouchMove: true,
+// 			},
+// 			702: {
+// 				slidesPerView: 2,
+// 				allowTouchMove: true,
+// 			},
+// 			993: {
+// 				slidesPerView: 3,
+// 				allowTouchMove: false,
+// 			},
+
+// 		},
+// 	});
+// }
+// // =================================================
+// // Why slider
+// if (document.querySelector('.cards__slider')) {
+// 	new Swiper('.cards__slider', {
+// 		observer: true,
+// 		observeParents: true,
+// 		grabCursor: true,
+// 		speed: 700,
+// 		watchOverflow: true,
+// 		spaceBetween: 15,
+// 		allowTouchMove: true,
+// 		navigation: {
+// 			nextEl: '.controls__arrow--next',
+// 			prevEl: '.controls__arrow--prev',
+// 		},
+// 		breakpoints: {
+// 			600: {
+// 				slidesPerView: 2,
+// 				allowTouchMove: true,
+// 			},
+// 			901: {
+// 				slidesPerView: 3,
+// 				allowTouchMove: true,
+// 			},
+// 			1300: {
+// 				slidesPerView: 4,
+// 				allowTouchMove: false,
+// 			},
+// 		},
+// 	});
+// }
+// // =================================================
+// // Partners slider
+// if (document.querySelector('.partners__slider')) {
+// 	new Swiper('.partners__slider', {
+// 		observer: true,
+// 		observeParents: true,
+// 		grabCursor: true,
+// 		speed: 700,
+// 		watchOverflow: true,
+// 		spaceBetween: 10,
+// 		slidesPerView: 1,
+// 		navigation: {
+// 			nextEl: '.controls__arrow--partners-next',
+// 			prevEl: '.controls__arrow--partners-prev',
+// 		},
+// 		breakpoints: {
+// 			650: {
+// 				slidesPerView: 2,
+// 				spaceBetween: 15,
+// 			},
+// 			961: {
+// 				slidesPerView: 3,
+// 				spaceBetween: 20,
+// 			},
+// 			1201: {
+// 				slidesPerView: 4,
+// 				spaceBetween: 20,
+// 				allowTouchMove: false,
+// 			},
+// 		},
+// 	});
+// }
+// // =================================================
+// // Build slider
+// if (document.querySelector('.build__slider')) {
+// 	new Swiper('.build__slider', {
+// 		observer: true,
+// 		observeParents: true,
+// 		slidesPerView: 1,
+// 		grabCursor: true,
+// 		speed: 700,
+// 		autoHeight: true,
+// 		watchOverflow: true,
+// 		spaceBetween: 10,
+// 		navigation: {
+// 			nextEl: '.controls__arrow--build-next',
+// 			prevEl: '.controls__arrow--build-prev',
+// 		},
+// 		breakpoints: {
+// 			675: {
+// 				slidesPerView: 2,
+// 			},
+// 			992: {
+// 				slidesPerView: 3,
+// 			},
+// 			1201: {
+// 				slidesPerView: 4,
+// 				allowTouchMove: false,
+// 			},
+// 		},
+// 	});
+// }
+// Утилита ленивой инициализации Swiper при прокрутке
+const initLazySwiper = (selector, options) => {
+	const sliderEl = document.querySelector(selector);
+	if (!sliderEl) return;
+
+	if (!('IntersectionObserver' in window)) {
+		new Swiper(sliderEl, options);
+		return;
+	}
+
+	const observer = new IntersectionObserver((entries, obs) => {
+		if (entries[0].isIntersecting) {
+			new Swiper(sliderEl, options);
+			obs.disconnect();
+		}
+	}, { rootMargin: '200px' });
+
+	observer.observe(sliderEl);
+};
+
+// =================================================
+// Contacts slider (первый экран — запускаем сразу)
 if (document.querySelector('.contacts__slider')) {
 	new Swiper('.contacts__slider', {
-		observer: true,
-		observeParents: true,
 		speed: 700,
 		spaceBetween: 10,
 		navigation: {
@@ -54,111 +197,97 @@ if (document.querySelector('.contacts__slider')) {
 				slidesPerView: 2,
 				allowTouchMove: true,
 			},
-			// 961: {
-			// 	slidesPerView: 3,
-			// 	allowTouchMove: false,
-			// },
-			993: {
+			1027: {
 				slidesPerView: 3,
 				allowTouchMove: false,
 			},
+		},
+	});
+}
 
-		},
-	});
-}
 // =================================================
-// Why slider
-if (document.querySelector('.cards__slider')) {
-	new Swiper('.cards__slider', {
-		observer: true,
-		observeParents: true,
-		grabCursor: true,
-		speed: 700,
-		watchOverflow: true,
-		spaceBetween: 15,
-		allowTouchMove: true,
-		navigation: {
-			nextEl: '.controls__arrow--next',
-			prevEl: '.controls__arrow--prev',
+// Why slider (ленивая инициализация)
+initLazySwiper('.cards__slider', {
+	grabCursor: true,
+	speed: 700,
+	watchOverflow: true,
+	spaceBetween: 15,
+	allowTouchMove: true,
+	navigation: {
+		nextEl: '.controls__arrow--next',
+		prevEl: '.controls__arrow--prev',
+	},
+	breakpoints: {
+		600: {
+			slidesPerView: 2,
+			allowTouchMove: true,
 		},
-		breakpoints: {
-			600: {
-				slidesPerView: 2,
-				allowTouchMove: true,
-			},
-			901: {
-				slidesPerView: 3,
-				allowTouchMove: true,
-			},
-			1300: {
-				slidesPerView: 4,
-				allowTouchMove: false,
-			},
+		901: {
+			slidesPerView: 3,
+			allowTouchMove: true,
 		},
-	});
-}
+		1300: {
+			slidesPerView: 4,
+			allowTouchMove: false,
+		},
+	},
+});
+
 // =================================================
-// Partners slider
-if (document.querySelector('.partners__slider')) {
-	new Swiper('.partners__slider', {
-		observer: true,
-		observeParents: true,
-		grabCursor: true,
-		speed: 700,
-		watchOverflow: true,
-		spaceBetween: 10,
-		slidesPerView: 1,
-		navigation: {
-			nextEl: '.controls__arrow--partners-next',
-			prevEl: '.controls__arrow--partners-prev',
+// Partners slider (ленивая инициализация)
+initLazySwiper('.partners__slider', {
+	grabCursor: true,
+	speed: 700,
+	watchOverflow: true,
+	spaceBetween: 10,
+	slidesPerView: 1,
+	navigation: {
+		nextEl: '.controls__arrow--partners-next',
+		prevEl: '.controls__arrow--partners-prev',
+	},
+	breakpoints: {
+		650: {
+			slidesPerView: 2,
+			spaceBetween: 15,
 		},
-		breakpoints: {
-			650: {
-				slidesPerView: 2,
-				spaceBetween: 15,
-			},
-			961: {
-				slidesPerView: 3,
-				spaceBetween: 20,
-			},
-			1201: {
-				slidesPerView: 4,
-				spaceBetween: 20,
-				allowTouchMove: false,
-			},
+		961: {
+			slidesPerView: 3,
+			spaceBetween: 20,
 		},
-	});
-}
+		1201: {
+			slidesPerView: 4,
+			spaceBetween: 20,
+			allowTouchMove: false,
+		},
+	},
+});
+
 // =================================================
-// Build slider
-if (document.querySelector('.build__slider')) {
-	new Swiper('.build__slider', {
-		observer: true,
-		observeParents: true,
-		slidesPerView: 1,
-		grabCursor: true,
-		speed: 700,
-		autoHeight: true,
-		watchOverflow: true,
-		spaceBetween: 10,
-		navigation: {
-			nextEl: '.controls__arrow--build-next',
-			prevEl: '.controls__arrow--build-prev',
+// Build slider (ленивая инициализация)
+initLazySwiper('.build__slider', {
+	slidesPerView: 1,
+	grabCursor: true,
+	speed: 700,
+	autoHeight: true,
+	watchOverflow: true,
+	spaceBetween: 10,
+	navigation: {
+		nextEl: '.controls__arrow--build-next',
+		prevEl: '.controls__arrow--build-prev',
+	},
+	breakpoints: {
+		675: {
+			slidesPerView: 2,
 		},
-		breakpoints: {
-			675: {
-				slidesPerView: 2,
-			},
-			992: {
-				slidesPerView: 3,
-			},
-			1201: {
-				slidesPerView: 4,
-				allowTouchMove: false,
-			},
+		992: {
+			slidesPerView: 3,
 		},
-	});
-}
+		1201: {
+			slidesPerView: 4,
+			allowTouchMove: false,
+		},
+	},
+});
 //==================================================
 /**
  * Dynamic Adaptive

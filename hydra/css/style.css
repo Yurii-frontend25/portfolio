@@ -1542,7 +1542,7 @@ label {
 .contacts__body address {
   font-style: normal;
 }
-@media (max-width: 62em) {
+@media (max-width: 64.125em) {
   .contacts__body {
     -webkit-box-pack: center;
         -ms-flex-pack: center;
@@ -1777,7 +1777,7 @@ label {
   -webkit-transition: opacity 0.3s ease;
   transition: opacity 0.3s ease;
 }
-@media (max-width: 62em) {
+@media (max-width: 64.125em) {
   .controls-contacts__arrow {
     display: -webkit-inline-box;
     display: -ms-inline-flexbox;

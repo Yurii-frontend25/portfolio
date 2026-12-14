@@ -211,7 +211,7 @@
 		address {
 			font-style: normal;
 		}
-		@media (max-width: toEm(992)) {
+		@media (max-width: toEm(1026)) {
 			justify-content: center;
 		}
 
@@ -294,7 +294,7 @@
 		align-items: center;
 		justify-content: center;
 		transition: opacity 0.3s ease;
-		@media (max-width: toEm(992)) {
+		@media (max-width: toEm(1026)) {
 			display: inline-flex;
 		}
 		// .controls-contacts__arrow--prev
