@@ -24,8 +24,8 @@
 }
 // =========================================
 .btn {
-	padding: toRem(17) toRem(43) toRem(16) toRem(38);
-	background: linear-gradient(90deg, #8176af 0%, #c0b7e8 100%);
+	padding: toRem(17) toRem(25) toRem(16);
+	background: linear-gradient(90deg, $accentDark 0%, $accentLight 100%);
 	border-radius: toRem(40);
 	color: $linkColor;
 	font-weight: 700;
@@ -34,12 +34,16 @@
 	position: relative;
 	transition: color 0.3s ease;
 	text-align: center;
-	display: inline-block;
-	@media (max-width: toEm(600)) {
-		max-width: toRem(380);
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	min-width: toRem(214);
+	@media (width < toEm(600)) {
+		max-width: toRem(290);
 		width: 100%;
+		font-size: toRem(14);
+		margin-inline: auto;
 	}
-
 	@media (any-hover: hover) and (any-pointer: fine) {
 		&:hover {
 			color: $mainColor;
@@ -48,11 +52,9 @@
 			}
 		}
 	}
-	&--center {
-		@media (max-width: toEm(850)) {
-			max-width: toRem(380);
-			width: 100%;
-		}
+	&:focus-visible {
+		outline: toRem(2) solid $accentLight;
+		outline-offset: toRem(3);
 	}
 	&--arrow {
 		&::after {
@@ -74,10 +76,7 @@
 		}
 	}
 	&--small {
-		padding: toRem(17) toRem(39) toRem(16) toRem(39);
-	}
-	&--form {
-		padding: toRem(17) toRem(54) toRem(16) toRem(55);
+		min-width: toRem(154);
 	}
 }
 // =========================================
@@ -87,15 +86,17 @@
 	line-height: 1.22;
 	text-transform: uppercase;
 	span {
-		font-weight: 300;
 		display: block;
+		font-weight: 300;
 	}
 	&--arrow {
 		display: flex;
 		flex-direction: column;
 		gap: toRem(15);
 		@media (max-width: toEm(430)) {
-			text-align: center;
+			align-items: center;
+			justify-content: center;
+			width: 100%;
 		}
 		span {
 			position: relative;
@@ -103,24 +104,95 @@
 		span::after {
 			content: "";
 			position: absolute;
-			background-image: url("../img/about/arrow.svg");
-			background-repeat: no-repeat;
-			background-position: center;
-			background-size: cover;
-			@include adaptiveValue("left", 280, 220);
-			@include adaptiveValue("width", 228, 100);
+			background: url("../img/about/arrow.svg") right center / cover no-repeat;
+			@include adaptiveValue("left", 280, 210, 0, $maxWidthContainer, 430);
+			@include adaptiveValue("width", 198, 90, 0, $maxWidthContainer, 430);
+			height: toRem(33);
 			top: 50%;
 			transform: translate(0, -50%);
-			height: toRem(33);
 			@media (max-width: toEm(430)) {
 				display: none;
 			}
 		}
 	}
 	&--arrowb {
-		span:after {
+		span::after {
 			@include adaptiveValue("left", 335, 240);
 		}
 	}
+	&--experience {
+		@include adaptiveValue("font-size", 36, 24);
+	}
 }
 // =========================================
+.controls {
+	position: absolute;
+	top: 50%;
+	left: 0;
+	transform: translate(0, -50%);
+	width: 100%;
+	z-index: 10;
+	pointer-events: none;
+	&--build {
+		top: toRem(250);
+		transform: translateY(0);
+	}
+	// .controls__arrow
+	&__arrow {
+		position: absolute;
+		display: none;
+		align-items: center;
+		justify-content: center;
+		z-index: 10;
+		top: 50%;
+		transform: translate(0, -50%);
+		border-radius: 50%;
+		pointer-events: auto;
+		background: $mainGradient;
+		@include adaptiveValue("width", 62, 52);
+		@include adaptiveValue("height", 62, 52);
+		background-clip: padding-box;
+		border-style: solid;
+		border-color: rgba(14, 14, 14, 0.32);
+		@include adaptiveValue("border-width", 8, 6);
+		&--cards {
+			@media (max-width: toEm(1300)) {
+				display: inline-flex;
+			}
+		}
+		&--partners,
+		&--build {
+			@media (max-width: toEm(1200)) {
+				display: inline-flex;
+			}
+		}
+		img {
+			@include adaptiveValue("width", 11, 9);
+			@include adaptiveValue("height", 19, 15);
+			object-fit: contain;
+		}
+		// .controls__arrow--prev
+		&--prev,
+		&--partners-prev,
+		&--build-prev {
+			left: toRem(-10);
+		}
+		// .controls__arrow--next
+		&--next,
+		&--partners-next,
+		&--build-next {
+			right: toRem(-10);
+			img {
+				transform: rotate(-180deg);
+			}
+		}
+		&:focus-visible {
+			outline: toRem(2) solid $accentLight;
+			outline-offset: toRem(3);
+		}
+		&.swiper-button-disabled {
+			opacity: 0.5;
+			pointer-events: none;
+		}
+	}
+}

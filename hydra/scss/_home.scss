@@ -9,19 +9,19 @@
 	}
 	// .page__introduction
 	&__introduction {
-		@include adaptiveValue("margin-bottom", 110, 60);
+		@include adaptiveValue("margin-bottom", 112, 60);
 	}
 	// .page__why
 	&__why {
-		@include adaptiveValue("margin-bottom", 114, 56);
+		@include adaptiveValue("margin-bottom", 112, 60);
 	}
 	// .page__partners
 	&__partners {
-		@include adaptiveValue("margin-bottom", 114, 40);
+		@include adaptiveValue("margin-bottom", 123, 40);
 	}
 	// .page__build
 	&__build {
-		@include adaptiveValue("margin-bottom", 114, 80);
+		@include adaptiveValue("margin-bottom", 112, 80);
 		background: url("../img/build/bg-line.svg") center toRem(50) / 80% 100% no-repeat;
 		@media (max-width: toEm(1210)) {
 			background: none;
@@ -29,7 +29,7 @@
 	}
 	// .page__experience
 	&__experience {
-		@include adaptiveValue("margin-bottom", 120, 80);
+		@include adaptiveValue("margin-bottom", 120, 60); //80
 	}
 }
 // ======================================================================
@@ -45,10 +45,9 @@
 		column-gap: toRem(20);
 		row-gap: toRem(30);
 		@include adaptiveValue("margin-bottom", 88, 53);
-		@include adaptiveValue("padding-top", 100, 20);
+		@include adaptiveValue("padding-top", 100, 47);
 		@media (max-width: toEm(600)) {
 			flex-direction: column;
-			padding-top: toRem(20);
 		}
 	}
 	// .hero__info
@@ -64,6 +63,8 @@
 			position: absolute;
 			left: toRem(-80);
 			top: 0;
+			z-index: -1;
+			pointer-events: none;
 			@media (max-width: toEm($tablet)) {
 				display: none;
 			}
@@ -78,14 +79,15 @@
 	}
 	// .hero__title
 	&__title {
-		@include adaptiveValue("padding-top", 48, 5);
+		@include adaptiveValue("padding-top", 48, 0);
 		@include adaptiveValue("font-size", 46, 24);
 		font-weight: 700;
 		line-height: 1.217;
 		&:not(:last-child) {
-			@include adaptiveValue("margin-bottom", 36, 20);
+			margin-bottom: toRem(36);
 		}
 		@media (max-width: toEm(430)) {
+			//430
 			text-align: center;
 		}
 	}
@@ -124,23 +126,9 @@
 	}
 	// .hero__link
 	&__link {
-		padding: toRem(17) toRem(43) toRem(16) toRem(38);
-		background: linear-gradient(90deg, #8176af 0%, #c0b7e8 100%);
-		border-radius: toRem(40);
-		color: $linkColor;
-		font-size: toRem(12);
-		line-height: 1.25;
-		position: relative;
-		transition: all 0.5s ease;
-		font-weight: 700;
-		@media (any-hover: hover) and (any-pointer: fine) {
-			&:hover {
-				color: $mainColor;
-			}
-		}
 	}
-	// .hero__image
-	&__image {
+	// .hero__figure
+	&__figure {
 		position: relative;
 		max-width: toRem(490);
 		aspect-ratio: 490 / 426;
@@ -157,7 +145,6 @@
 		@media (max-width: toEm(600)) {
 			order: 1;
 			max-width: 100%;
-			aspect-ratio: auto;
 		}
 		&::after {
 			content: "";
@@ -171,27 +158,29 @@
 			@include adaptiveValue("top", -250, -130);
 			@include adaptiveValue("right", -90, -30);
 			z-index: -1;
+			pointer-events: none;
 		}
 	}
 	// .hero__picture
 	&__picture {
+		display: block;
+		width: 100%;
+		height: 100%;
 	}
 	// .hero__contacts
 	&__contacts {
 	}
 }
 .contacts {
-	background: radial-gradient(50% 2900.76% at 50% 53.89%, rgba(58, 52, 86, 0.95) 0%, #211e2e 100%);
-	box-shadow: toRem(0) toRem(4) toRem(4) rgba(192, 183, 232, 0.01);
-	border-radius: toRem(90);
-	@include adaptiveValue("padding-top", 28, 15);
-	@include adaptiveValue("padding-bottom", 28, 15);
-	padding-right: toRem(30);
-	@include adaptiveValue("padding-left", 45, 30);
-
 	display: block;
 	position: relative;
 	overflow: hidden;
+	background: radial-gradient(50% 2900.76% at 50% 53.89%, rgba(58, 52, 86, 0.95) 0%, #211e2e 100%);
+	box-shadow: toRem(0) toRem(4) toRem(4) rgba(192, 183, 232, 0.01);
+	border-radius: toRem(90);
+	@include adaptiveValue("padding-block", 28, 15);
+	padding-right: toRem(30);
+	@include adaptiveValue("padding-left", 45, 30);
 	// .contacts__controls
 	&__controls {
 	}
@@ -216,33 +205,39 @@
 		align-items: center;
 		@include adaptiveValue("column-gap", 15, 5);
 		@include adaptiveValue("min-height", 110, 60);
+		img {
+			flex-shrink: 0;
+		}
 		address {
 			font-style: normal;
 		}
-		@media (max-width: toEm(960)) {
+		@media (max-width: toEm(992)) {
 			justify-content: center;
 		}
+
 		&--visit {
 			@media (max-width: toEm(960)) {
 				padding-left: toRem(10);
 			}
 			img {
-				@include adaptiveValue("height", 61, 40);
+				@include adaptiveValue("height", 61, 45, 0, $containerWidth, 390);
 				width: auto;
 			}
 		}
 		&--phone {
 			@include adaptiveValue("padding-left", 47, 10);
 			img {
-				@include adaptiveValue("width", 59, 40);
-				aspect-ratio: 1;
+				@include adaptiveValue("width", 59, 45, 0, $containerWidth, 390);
+				@include adaptiveValue("height", 65, 45, 0, $containerWidth, 390);
+				// aspect-ratio: 1;
 			}
 		}
 		&--email {
 			@include adaptiveValue("padding-left", 50, 10);
 			img {
-				@include adaptiveValue("width", 65, 40);
-				aspect-ratio: 1;
+				@include adaptiveValue("width", 65, 45, 0, $containerWidth, 390);
+				// aspect-ratio: 1;
+				@include adaptiveValue("height", 65, 45, 0, $containerWidth, 390);
 			}
 		}
 	}
@@ -251,21 +246,26 @@
 	}
 	// .contacts__title
 	&__title {
-		@include adaptiveValue("font-size", 24, 12);
+		@include adaptiveValue("font-size", 24, 14, 0, $containerWidth, 1050);
 		font-weight: 700;
 		line-height: 1.2;
 		&:not(:last-child) {
-			margin-bottom: toRem(10);
+			@include adaptiveValue("margin-bottom", 10, 2);
 		}
-		@media (max-width: toEm(1050)) {
+		@media (max-width: toEm(390)) {
 			display: none;
 		}
 	}
 	// .contacts__link
 	&__link {
-		@include adaptiveValue("font-size", 14, 12);
+		@include adaptiveValue("font-size", 14, 12, 0, $containerWidth, 1050);
 		line-height: 1.2;
 		opacity: 0.7;
+		border-radius: toRem(4);
+		&:focus-visible {
+			outline: toRem(2) solid $mainColor;
+			outline-offset: toRem(3);
+		}
 		@media (any-hover: hover) and (any-pointer: fine) {
 			&:hover {
 				text-decoration: underline;
@@ -290,6 +290,13 @@
 		@include adaptiveValue("width", 24, 20);
 		aspect-ratio: 1;
 		pointer-events: auto;
+		display: none;
+		align-items: center;
+		justify-content: center;
+		transition: opacity 0.3s ease;
+		@media (max-width: toEm(992)) {
+			display: inline-flex;
+		}
 		// .controls-contacts__arrow--prev
 		&--prev {
 			left: toRem(7);
@@ -299,12 +306,9 @@
 			right: toRem(7);
 			rotate: -180deg;
 		}
-		&--prev,
-		&--next {
-			display: none;
-			@media (max-width: toEm(960)) {
-				display: block;
-			}
+		&:focus-visible {
+			outline: toRem(2) solid $accentLight;
+			outline-offset: toRem(2);
 		}
 		&.swiper-button-disabled {
 			opacity: 0.5;
@@ -319,7 +323,7 @@
 	&__container {
 		background: url("../img/about/lines.svg") center toRem(240) / contain no-repeat;
 		@media (max-width: toEm(1160)) {
-			background: url("../img/about/lines.svg") center toRem(320) / contain no-repeat;
+			background-position: center toRem(320);
 		}
 		@media (max-width: toEm(430)) {
 			background: none;
@@ -328,19 +332,17 @@
 	// .introduction__top-content
 	&__top-content {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: space-between;
 		gap: toRem(20);
 		@include adaptiveValue("margin-bottom", 100, 36);
-		@media (max-width: toEm(1160)) {
-			flex-direction: column;
-		}
 	}
 	// .introduction__title
 	&__title {
 	}
 	// .introduction__text
 	&__text {
-		@include adaptiveValue("font-size", 16, 13);
+		@include adaptiveValue("font-size", 16, 12);
 		line-height: 1.62;
 		> p {
 			&:not(:last-child) {
@@ -372,18 +374,30 @@
 	// .introduction__items
 	&__items {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: space-between;
 		gap: toRem(30);
-		@media (max-width: toEm(880)) {
-			flex-direction: column;
-			align-items: center;
+		@media (max-width: toEm(925)) {
+			justify-content: center;
 		}
 	}
 	// .introduction__item
 	&__item {
+		&--figure {
+			max-width: toRem(524);
+			flex: 1 1 0;
+		}
+		&--content {
+			flex: 1 1 0;
+			max-width: toRem(630);
+			@media (max-width: toEm(925)) {
+				flex: 1 1 auto;
+				max-width: 100%;
+			}
+		}
 	}
 	// .introduction__image
-	&__image {
+	&__figure {
 		max-width: toRem(524);
 		aspect-ratio: 524 / 557;
 		img {
@@ -393,35 +407,27 @@
 			border-radius: 45.8% 19% 45.8% 20% / 45.8% 19% 45.8% 20%;
 			box-shadow: toRem(0) toRem(4) toRem(4) rgba(0, 0, 0, 0.25);
 		}
-		@media (max-width: toEm(880)) {
-			max-width: 100%;
-			aspect-ratio: auto;
-		}
+	}
+	// .introduction__picture
+	&__picture {
+		display: block;
+		width: 100%;
+		height: 100%;
 	}
 	// .introduction__content
 	&__content {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		max-width: toRem(630);
-		@include adaptiveValue("padding-top", 50, 10);
-		@media (max-width: toEm(880)) {
-			max-width: 100%;
-		}
-		@media (max-width: toEm(600)) {
-			align-items: center;
-		}
+		@include adaptiveValue("padding-top", 50, 0, 0, $containerWidth, $tablet);
 	}
 	// .introduction__label
 	&__label {
-		width: 100%;
 		&:not(:last-child) {
-			@include adaptiveValue("margin-bottom", 42, 30);
+			@include adaptiveValue("margin-bottom", 42, 20, 0, $containerWidth, $tablet);
 		}
-		&--about {
-			@media (max-width: toEm(430)) {
-				display: none;
-			}
+		@media (max-width: toEm(430)) {
+			display: none;
 		}
 	}
 	// .introduction__link
@@ -454,13 +460,11 @@
 	// .why__top
 	&__top {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: space-between;
 		gap: toRem(20);
 		&:not(:last-child) {
 			@include adaptiveValue("margin-bottom", 107, 26);
-		}
-		@media (max-width: toEm(1160)) {
-			flex-direction: column;
 		}
 	}
 	// .why__title
@@ -499,20 +503,18 @@
 	// .cards__item
 	&__slide {
 		&.swiper-slide {
-			// Фікс для Chromium-браузерів (Edge, Chrome, Opera)
-			// height: auto;
 			display: flex;
 			flex-direction: column;
 			padding: toRem(23) toRem(25) toRem(40) toRem(25);
 			background: radial-gradient(50% 50% at 50% 50%, #433d60 0%, #211e2e 100%);
 			border-radius: toRem(40);
 			align-items: center;
-			gap: toRem(5);
+			// gap: toRem(5);
 		}
 	}
-	// .cards__image
-	&__image {
-		max-width: toRem(190);
+	// .cards__figure
+	&__figure {
+		max-width: toRem(219);
 		margin-bottom: toRem(16);
 		border-radius: 50%;
 		overflow: hidden;
@@ -536,11 +538,12 @@
 		font-size: toRem(24);
 		font-weight: 700;
 		position: relative;
+		line-height: 1.2;
 		border-bottom: toRem(1) solid rgba(192, 183, 232, 0.33);
 	}
 	// .cards__text
 	&__text {
-		margin-bottom: toRem(30);
+		margin-bottom: toRem(35);
 		font-size: toRem(12);
 		line-height: 1.5;
 		flex-grow: 1;
@@ -556,52 +559,8 @@
 	}
 }
 .controls {
-	position: absolute;
-	top: 50%;
-	translate: 0 -50%;
-	width: 100%;
-	z-index: 1;
-	pointer-events: none;
 	// .controls__arrow
 	&__arrow {
-		position: absolute;
-		top: 50%;
-		translate: 0 -50%;
-		border-radius: 50%;
-		pointer-events: auto;
-		overflow: hidden;
-		box-shadow: 0 0 0 toRem(11) rgba(14, 14, 14, 0.32);
-		// padding: toRem(10) toRem(14) toRem(10) toRem(14);
-		@include adaptiveValue("padding-block", 10, 6);
-		@include adaptiveValue("padding-inline", 14, 10);
-
-		img {
-			object-fit: contain;
-			width: 100%;
-			height: 100%;
-		}
-		// .controls__arrow--prev
-		&--prev {
-			left: toRem(0);
-		}
-		// .controls__arrow--next
-		&--next {
-			right: toRem(0);
-			rotate: -180deg;
-		}
-		&--prev,
-		&--next {
-			background: linear-gradient(267.61deg, #c0b7e8 -0.6%, #8176af 98.31%);
-
-			display: none;
-			@media (width < toEm(1300)) {
-				display: block;
-			}
-		}
-		&.swiper-button-disabled {
-			opacity: 0.5;
-			pointer-events: none;
-		}
 	}
 }
 // ======================================================================
@@ -612,9 +571,14 @@
 	}
 	// .partners__top
 	&__top {
-		@include adaptiveValue("margin-bottom", 90, 40);
-		@include adaptiveValue("padding-top", 108, 15);
-		@include adaptiveValue("padding-bottom", 96, 5);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		@include adaptiveValue("min-height", 303, 160);
+		@include adaptiveValue("margin-bottom", 100, 50);
+		@include adaptiveValue("padding-block", 60, 30);
+		padding-inline: toRem(15);
 		position: relative;
 	}
 	// .partners__title
@@ -622,19 +586,28 @@
 		position: relative;
 		z-index: 2;
 		text-align: center;
-		display: flex;
-		flex-direction: column;
-		gap: toRem(15);
-		@include adaptiveValue("font-size", 36, 14);
+		@include adaptiveValue("font-size", 36, 16);
+		span {
+			@include adaptiveValue("font-size", 36, 24);
+			margin-top: toRem(10);
+		}
 	}
-	// .partners__image
-	&__image {
+	// .partners__figure
+	&__figure {
 		position: absolute;
-		top: 0;
-		left: 0;
+		inset: 0;
 		width: 100%;
 		height: 100%;
-		z-index: 1;
+		z-index: -1;
+		overflow: hidden;
+		@include adaptiveValue("border-radius", 160, 60);
+		box-shadow: toRem(0) toRem(4) toRem(4) rgba(192, 183, 232, 0.01);
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background-color: rgba($bgColor, 0.79);
+		}
 	}
 	// .partners__picture
 	&__picture {
@@ -647,26 +620,29 @@
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		border-radius: toRem(160);
-		box-shadow: toRem(0) toRem(4) toRem(4) rgba(192, 183, 232, 0.01);
-		opacity: 0.2;
-		@media (max-width: toEm(320)) {
-			border-radius: toRem(40);
+		@media (max-width: toEm($mobile)) {
+			object-position: 35% center;
+			transform: scale(1.07) translateY(2%);
 		}
+	}
+	// .partners__icon
+	&__icon {
 	}
 	// .partners__link
 	&__link {
 	}
 	// .partners__bottom
 	&__bottom {
+		position: relative;
 	}
 	// .partners__slider
 	&__slider {
 		&.swiper {
 			position: relative;
-			overflow: visible;
-			// padding-inline: toRem(15);
-			// margin-inline: toRem(-15);
+			@media (max-width: toEm(1200)) {
+				margin-inline: toRem(-15);
+				@include adaptiveValue("padding-inline", 65, 15);
+			}
 		}
 	}
 	// .partners__wrapper
@@ -680,9 +656,8 @@
 			align-items: center;
 			@include adaptiveValue("height", 174, 115);
 			img {
-				width: auto;
-				max-width: 100%;
-				max-height: 100%;
+				width: 100%;
+				height: 100%;
 				object-fit: contain;
 			}
 		}
@@ -692,94 +667,54 @@
 	}
 }
 .link-partner {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
 	position: absolute;
-	z-index: 5;
-	@include adaptiveValue("bottom", -50, -40);
+	z-index: 10;
 	left: 50%;
-	transform: translateX(-50%);
+	bottom: 0;
+	transform: translate(-50%, 50%);
 	border-radius: 50%;
-	@include adaptiveValue("border-width", 15, 8);
-	border-color: rgba(14, 14, 14, 0.32);
+	@include adaptiveValue("width", 88, 58);
+	@include adaptiveValue("height", 88, 58);
+	background: $mainGradient;
+	background-clip: padding-box;
 	border-style: solid;
-	transition: border-color 0.3s ease;
-	&:hover {
-		border-color: $bgColor;
-		img {
-			opacity: 0.8;
-			transform: scale(0.9);
+	border-color: rgba(14, 14, 14, 0.32);
+	@include adaptiveValue("border-width", 14, 10);
+	transition:
+		border-color 0.3s ease,
+		transform 0.3s ease;
+	@media (any-hover: hover) and (any-pointer: fine) {
+		&:hover {
+			transform: translate(-50%, 50%) scale(0.9);
+			border-color: $bgColor;
+			img {
+				transform: scale(0.9);
+			}
 		}
 	}
-	@media (max-width: toEm(560)) {
-		display: none;
-	}
 	img {
-		display: block;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		border-radius: 50%;
-		@include adaptiveValue("padding-top", 30, 15);
-		@include adaptiveValue("padding-inline", 21, 10);
-		@include adaptiveValue("padding-bottom", 24, 12);
-		background: linear-gradient(267.61deg, #c0b7e8 -0.6%, #8176af 98.31%);
-		will-change: transform;
-		backface-visibility: hidden;
-		transition:
-			opacity 0.3s ease,
-			transform 0.3s ease;
+		@include adaptiveValue("width", 28, 24);
+		@include adaptiveValue("height", 16, 12);
+		object-fit: contain;
+		transition: transform 0.3s ease;
+	}
+	&:focus-visible {
+		outline: toRem(2) solid $accentLight;
+		outline-offset: toRem(2);
+	}
+	@media (max-width: toEm(390)) {
+		display: none;
 	}
 }
 .controls-partners {
-	position: absolute;
-	left: 0;
-	top: 50%;
-	transform: translate(0, -50%);
-	width: 100%;
-	z-index: 10;
-	pointer-events: none;
 	// .controls-partners__arrow
 	&__arrow {
-		position: absolute;
-		top: 50%;
-		transform: translate(0, -50%);
-		border-radius: 50%;
-		pointer-events: auto;
-		overflow: hidden;
-		box-shadow: 0 0 0 toRem(11) rgba(14, 14, 14, 0.32);
-		@include adaptiveValue("padding-block", 10, 6);
-		@include adaptiveValue("padding-inline", 14, 10);
-
-		// .controls-partners__arrow--prev
-		&--prev {
-			left: toRem(0);
-		}
-		// .controls-partners__arrow--next
-		&--next {
-			right: toRem(0);
-			transform: translate(0, -50%) rotate(-180deg);
-		}
-		&--next,
-		&--prev {
-			background: linear-gradient(267.61deg, #c0b7e8 -0.6%, #8176af 98.31%);
-
-			display: none;
-			@media (max-width: toEm(1200)) {
-				display: block;
-			}
-		}
-		&.swiper-button-disabled {
-			opacity: 0.5;
-			pointer-events: none;
-		}
 	}
 	// .controls-partners__img
 	&__img {
-		width: 100%;
-		height: auto;
-		object-fit: contain;
-		// padding: toRem(10) toRem(14) toRem(10) toRem(14);
-		// background: linear-gradient(267.61deg, #c0b7e8 -0.6%, #8176af 98.31%);
-		// border-radius: 50%;
 	}
 }
 // ======================================================================
@@ -794,9 +729,6 @@
 		flex-wrap: wrap;
 		justify-content: space-between;
 		gap: toRem(20);
-		@media (max-width: toEm(1210)) {
-			flex-direction: column;
-		}
 		&:not(:last-child) {
 			@include adaptiveValue("margin-bottom", 124, 37);
 		}
@@ -822,13 +754,15 @@
 	}
 	// .build__bottom
 	&__bottom {
+		position: relative;
 	}
 	// .build__slider
 	&__slider {
 		&.swiper {
 			position: relative;
 			@media (max-width: toEm(1200)) {
-				overflow: visible;
+				margin-inline: toRem(-15);
+				padding-inline: toRem(15);
 			}
 		}
 	}
@@ -843,7 +777,6 @@
 		&.swiper-slide {
 			display: flex;
 			flex-direction: column;
-			justify-content: center;
 			align-items: center;
 			gap: toRem(25);
 		}
@@ -863,23 +796,29 @@
 			width: toRem(158);
 			aspect-ratio: 1;
 			border-radius: 50%;
-			background: linear-gradient(251.27deg, #c0b7e8 12.87%, #8176af 89.33%);
+			background: linear-gradient(251.27deg, $accentLight 12.87%, $accentDark 89.33%);
 			content: counter(item, decimal-leading-zero);
 			counter-increment: item;
 		}
 	}
 	// .build__heading
 	&__heading {
-		@include adaptiveValue("font-size", 24, 20);
+		@include adaptiveValue("font-size", 24, 22);
 		padding-left: toRem(35);
 		line-height: 1.2;
 		font-weight: 700;
-		// max-width: toRem(200);
-		background: url("../img/build/arrow.svg") toRem(0) toRem(4) / toRem(27) toRem(22) no-repeat;
+		background: url("../img/build/arrow.svg") 0 toRem(4) / toRem(32) toRem(22) no-repeat;
+		@media (max-width: toEm(1200)) {
+			max-width: toRem(240);
+		}
+		@media (max-width: toEm($mobile)) {
+			max-width: toRem(215);
+		}
 		@media (max-width: toEm(390)) {
 			background: none;
 			padding-left: 0;
 			text-align: center;
+			max-width: toRem(200);
 		}
 	}
 	// .build__controls
@@ -887,52 +826,11 @@
 	}
 }
 .controls-build {
-	position: absolute;
-	left: 0;
-	top: 0;
-	width: 100%;
-	@include adaptiveValue("margin-top", 262, 250);
-	z-index: 5;
-	pointer-events: none;
 	// .controls-build__arrow
 	&__arrow {
-		position: absolute;
-		top: 50%;
-		transform: translate(0, -50%);
-		border-radius: 50%;
-		// padding-block: toRem(10);
-		// padding-inline: toRem(14);
-		@include adaptiveValue("padding-block", 10, 6);
-		@include adaptiveValue("padding-inline", 14, 10);
-		box-shadow: 0 0 0 toRem(11) rgba(14, 14, 14, 0.32);
-		pointer-events: auto;
-		// .controls-build__arrow--prev
-		&--prev {
-			left: toRem(0);
-		}
-		// .controls-build__arrow--next
-		&--next {
-			right: toRem(0);
-			transform: translate(0, -50%) rotate(-180deg);
-		}
-		&--next,
-		&--prev {
-			background: linear-gradient(267.61deg, #c0b7e8 -0.6%, #8176af 98.31%);
-			display: none;
-			@media (max-width: toEm(1200)) {
-				display: block;
-			}
-		}
-		&.swiper-button-disabled {
-			opacity: 0.5;
-			pointer-events: none;
-		}
 	}
 	// .controls-build__img
 	&__img {
-		width: 100%;
-		height: 100%;
-		object-fit: contain;
 	}
 }
 // ======================================================================
@@ -972,7 +870,7 @@
 			transform: translate(-50%, 0);
 			@include adaptiveValue("width", 414, 116);
 			height: toRem(1);
-			background: linear-gradient(90deg, #343045 0%, #c0b7e8 35%, #8176af 69%, #343045 99%);
+			background: linear-gradient(90deg, $linkColor 0%, $accentLight 35%, $accentDark 69%, $linkColor 99%);
 			@include adaptiveValue("bottom", -25, -20);
 		}
 	}
@@ -982,6 +880,11 @@
 		font-weight: 300;
 		line-height: 1.22;
 		text-align: center;
+		span {
+			@media (max-width: toEm(390)) {
+				display: block;
+			}
+		}
 	}
 	// .experience__form
 	&__form {
@@ -998,13 +901,17 @@
 		justify-content: space-between;
 		column-gap: toRem(10);
 		@include adaptiveValue("row-gap", 33, 22);
+		&--margin {
+			margin-bottom: toRem(50);
+		}
 	}
 	// .form__item
 	&__item {
-		flex: 1 1 toRem(524);
+		flex: 1 1 toRem(290);
 	}
-	// .form__input
-	&__input {
+	// .form__input, .form__textarea
+	&__input,
+	&__textarea {
 		border: toRem(2) solid $mainColor;
 		border-radius: toRem(40);
 		padding-right: toRem(20);
@@ -1012,21 +919,20 @@
 		@include adaptiveValue("padding-bottom", 28, 18);
 		@include adaptiveValue("padding-left", 42, 20);
 		font-size: toRem(14);
-		font-family: $fontFamily;
+		line-height: 1.21;
 		transition: border-color 0.3s ease;
 		&::placeholder {
 			color: $mainColor;
-			font-size: toRem(14);
 			font-family: $fontFamily;
-			transition:
-				opacity 0.3s ease,
-				border-color 0.3s ease;
+			transition: opacity 0.3s ease;
 		}
 		&:focus-visible {
 			outline: toRem(2) solid $hoverColor;
-		}
-		&:focus-visible::placeholder {
-			opacity: 0;
+			outline-offset: toRem(2);
+
+			&::placeholder {
+				opacity: 0;
+			}
 		}
 		@media (any-hover: hover) and (any-pointer: fine) {
 			&:hover {
@@ -1037,39 +943,15 @@
 	// .form__textarea
 	&__textarea {
 		resize: vertical;
-		border: toRem(2) solid $mainColor;
-		border-radius: toRem(40);
-		padding-right: toRem(20);
 		min-height: toRem(210);
-		font-family: $fontFamily;
-		font-size: toRem(14);
-		transition: border-color 0.3s ease;
-		@include adaptiveValue("padding-top", 27, 18);
-		@include adaptiveValue("padding-bottom", 28, 18);
-		@include adaptiveValue("padding-left", 42, 20);
-		&::placeholder {
-			font-size: toRem(14);
-			color: $mainColor;
-			font-family: $fontFamily;
-			transition: opacity 0.3s ease;
-		}
-		&:focus-visible {
-			outline: toRem(2) solid $hoverColor;
-		}
-		&:focus-visible::placeholder {
-			opacity: 0;
-		}
-		@media (any-hover: hover) and (any-pointer: fine) {
-			&:hover {
-				border-color: $hoverColor;
-			}
-		}
+	}
+	// .form__button
+	&__button {
+		display: flex;
+		justify-content: center;
 	}
 	// .form__btn
 	&__btn {
-		display: block;
-		margin-left: auto;
-		margin-right: auto;
 	}
 	> :last-child {
 		margin-bottom: toRem(0);

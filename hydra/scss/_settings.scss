@@ -4,7 +4,10 @@ $fontFamily: "Montserrat", sans-serif;
 $mainColor: #fff;
 $bgColor: #302c42;
 $linkColor: #343045;
+$accentLight: #c0b7e8;
 $hoverColor: gray;
+$accentDark: #8176af;
+$mainGradient: linear-gradient(267.61deg, $accentLight -0.6%, $accentDark 98.31%);
 // ==================================================
 // Мінімальна ширина сторінки
 $minWidth: 320;
@@ -104,67 +107,3 @@ $responsiveType: 1;
 	}
 }
 // ==================================================
-@mixin typography($size: "S", $weight: 400, $adapt: 1, $sizeMob: 0) {
-	$fontSize: 16;
-	$fontSizeMob: 16;
-	$fontWeight: $weight;
-
-	@if ($size == "T") {
-		$fontSize: 12;
-		$fontSizeMob: 11;
-		font-weight: 700;
-	}
-	@if ($size == "S") {
-		$fontSize: 16;
-	}
-	@if ($size == "M") {
-		$fontSize: 16;
-		$fontSizeMob: 14;
-	}
-	@if ($size == "L") {
-		$fontSize: 18;
-		$fontSizeMob: 16;
-	}
-	@if ($size == "XL") {
-		$fontSize: 20;
-		$fontSizeMob: 18;
-	}
-	@if ($size == "XXL") {
-		$fontSize: 24;
-		$fontSizeMob: 20;
-	}
-	@if ($size == "h1") {
-		$fontSize: 56;
-		$fontSizeMob: 32;
-	}
-	@if ($size == "h2") {
-		$fontSize: 48;
-		$fontSizeMob: 28;
-	}
-	@if ($size == "h3") {
-		$fontSize: 40;
-		$fontSizeMob: 26;
-	}
-	@if ($size == "h4") {
-		$fontSize: 36;
-		$fontSizeMob: 24;
-	}
-	@if ($size == "h5") {
-		$fontSize: 32;
-		$fontSizeMob: 22;
-	}
-	@if ($size == "d1") {
-		$fontSize: 72;
-		$fontSizeMob: 38;
-	}
-
-	@if ($sizeMob > 0) {
-		$fontSizeMob: $sizeMob;
-	}
-
-	@if ($adapt == 1) {
-		@include adaptiveValue("font-size", $fontSize, $fontSizeMob);
-	} @else {
-		font-size: toRem($fontSize);
-	}
-}

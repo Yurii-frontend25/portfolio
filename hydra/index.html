@@ -5,51 +5,51 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="description" content="Hydra — step into the future of virtual reality. Discover cutting-edge VR technologies, immersive experiences, and build your own world.">
-	<link rel="stylesheet" href="css/style.css">
 	<link rel="stylesheet" href="css/swiper-bundle.min.css">
-	<link rel="icon" type="image/png" href="img/favicons/favicon-96x96.png" sizes="96x96" />
-	<link rel="icon" type="image/svg+xml" href="img/favicons/favicon.svg" />
-	<link rel="shortcut icon" href="img/favicons/favicon.ico" />
-	<link rel="apple-touch-icon" sizes="180x180" href="img/favicons/apple-touch-icon.png" />
-	<title>Hydra</title>
+	<link rel="stylesheet" href="css/style.css">
+	<link rel="icon" type="image/png" href="img/favicons/favicon-96x96.png" sizes="96x96">
+	<link rel="icon" type="image/svg+xml" href="img/favicons/favicon.svg">
+	<link rel="shortcut icon" href="img/favicons/favicon.ico">
+	<link rel="apple-touch-icon" sizes="180x180" href="img/favicons/apple-touch-icon.png">
+	<title>Hydra - Virtual Reality Technologies & Experience</title>
 </head>
 
-<body>
+<body id="top">
 	<div class="wrapper">
 		<header class="header">
 			<div class="header__container">
 				<div class="header__body">
 					<div class="header__logo logo-group">
 						<a class="logo-group__link" href="#" aria-label="Hydra Home">
-							<img class="logo-group__figure" src="img/logo/figure-logo.svg" alt="" aria-hidden="true">
-							<img class="logo-group__label" src="img/logo/word-logo.svg" alt="" aria-hidden="true">
+							<img class="logo-group__figure" src="img/logo/figure-logo.svg" width="102" height="103" alt="" aria-hidden="true">
+							<img class="logo-group__label" src="img/logo/word-logo.svg" width="76" height="46" alt="" aria-hidden="true">
 						</a>
 					</div>
-					<div class="header__menu menu" id="main-menu">
+					<div class="header__menu menu">
 						<nav class="menu__body" aria-label="Main navigation">
 							<ul class="menu__list">
 								<li class="menu__item">
-									<a class="menu__link link" href="#"><span>ABOUT</span></a>
+									<a class="menu__link link" href="#about"><span>ABOUT</span></a>
 								</li>
 								<li class="menu__item">
-									<a class="menu__link link" href="#"><span>SERVICES</span></a>
+									<a class="menu__link link" href="#services"><span>SERVICES</span></a>
 								</li>
 								<li class="menu__item">
-									<a class="menu__link link" href="#"><span>TECHNOLOGIES</span></a>
+									<a class="menu__link link" href="#technologies"><span>TECHNOLOGIES</span></a>
 								</li>
 								<li class="menu__item">
-									<a class="menu__link link" href="#"><span>HOW TO</span></a>
+									<a class="menu__link link" href="#how-to"><span>HOW TO</span></a>
 								</li>
 							</ul>
 						</nav>
-						<div class="menu__actions actions">
+						<div class="menu__actions actions" data-da=".menu__body, 479.98, last">
 							<a class="actions__link" href="#">CONTACT US</a>
-							<a class="actions__link" href="#">JOIN HYDRA</a>
+							<a class="actions__link" href="#join">JOIN HYDRA</a>
 						</div>
+						<button class="menu__icon icon-menu" type="button" aria-label="Open menu" aria-expanded="false">
+							<span></span>
+						</button>
 					</div>
-					<button class="header__icon icon-menu" type="button" aria-label="Open menu burger" aria-expanded="false" aria-controls="main-menu">
-						<span></span>
-					</button>
 				</div>
 			</div>
 		</header>
@@ -58,16 +58,18 @@
 				<div class="hero__container">
 					<div class="hero__body">
 						<div class="hero__info">
-							<h1 class="hero__title"><span class="hero__start">Dive</span> Into The Depths Of <span class="hero__end">Virtual Reality</span></h1>
+							<h1 class="hero__title">
+								<span class="hero__start">Dive</span> Into The Depths Of <span class="hero__end">Virtual Reality</span>
+							</h1>
 							<div class="hero__text">
 								<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore nisl tincidunt eget. Lectus mauris eros in vitae.</p>
 							</div>
 							<a class="hero__link btn btn--arrow" href="#">BUILD YOUR WORLD</a>
 						</div>
-						<figure class="hero__image">
+						<figure class="hero__figure">
 							<picture class="hero__picture">
 								<source srcset="img/hero/hero-img.webp" type="image/webp">
-								<img src="img/hero/hero-img.jpg" alt="A woman donning a headset and headphones, immersed in listening or communicating through her device">
+								<img src="img/hero/hero-img.jpg" width="490" height="426" fetchpriority="high" alt="A woman donning a headset and headphones, immersed in listening or communicating through her device">
 							</picture>
 						</figure>
 					</div>
@@ -76,33 +78,33 @@
 							<div class="contacts__wrapper swiper-wrapper">
 								<div class="contacts__slide swiper-slide">
 									<div class="contacts__body contacts__body--visit">
-										<img src="img/hero/icons/location.svg" alt="" aria-hidden="true">
+										<img src="img/hero/icons/location.svg" width="40" height="61" alt="" aria-hidden="true">
 										<div class="contacts__content-body">
 											<div class="contacts__title"> Pay Us a Visit </div>
 											<address>
-												<a class="contacts__link" href="#"> Union St, Seattle, WA 98101, United States</a>
+												<a class="contacts__link" href="#">Union St, Seattle, WA 98101, United States</a>
 											</address>
 										</div>
 									</div>
 								</div>
 								<div class="contacts__slide swiper-slide">
 									<div class="contacts__body contacts__body--phone">
-										<img src="img/hero/icons/phone.svg" alt="" aria-hidden="true">
+										<img src="img/hero/icons/phone.svg" width="59" height="59" alt="" aria-hidden="true">
 										<div class="contacts__content-body">
 											<div class="contacts__title"> Give Us a Call </div>
 											<address>
-												<a class="contacts__link" href="tel:+11011111010"> (110) 1111-1010 </a>
+												<a class="contacts__link" href="tel:+11011111010">(110) 1111-1010</a>
 											</address>
 										</div>
 									</div>
 								</div>
 								<div class="contacts__slide swiper-slide">
 									<div class="contacts__body contacts__body--email">
-										<img src="img/hero/icons/mail.svg" alt="" aria-hidden="true">
+										<img src="img/hero/icons/mail.svg" width="65" height="65" alt="" aria-hidden="true">
 										<div class="contacts__content-body">
 											<div class="contacts__title"> Send Us a Message </div>
 											<address>
-												<a class="contacts__link" href="mailto:Contact@HydraVTech.com"> Contact@HydraVTech.com</a>
+												<a class="contacts__link" href="mailto:Contact@HydraVTech.com">Contact@HydraVTech.com</a>
 											</address>
 										</div>
 									</div>
@@ -120,7 +122,7 @@
 					</div>
 				</div>
 			</section>
-			<section class="page__introduction introduction">
+			<section class="page__introduction introduction" id="about">
 				<div class="introduction__container">
 					<div class="introduction__top-content">
 						<h2 class="introduction__title title title--arrow">INTRODUCTION <span>TO HYDRA VR</span></h2>
@@ -130,28 +132,28 @@
 					</div>
 					<div class="introduction__bottom-content">
 						<div class="introduction__items">
-							<div class="introduction__item">
-								<figure class="introduction__image">
-									<picture>
+							<div class="introduction__item introduction__item--figure">
+								<figure class="introduction__figure">
+									<picture class="introduction__picture">
 										<source srcset="img/about/hydra-vr.webp" type="image/webp">
-										<img src="img/about/hydra-vr.jpg" alt="A man engaged in virtual reality, wearing a headset and appearing absorbed in an interactive digital environment">
+										<img src="img/about/hydra-vr.jpg" width="524" height="556" loading="lazy" alt="A man engaged in virtual reality, wearing a headset and appearing absorbed in an interactive digital environment">
 									</picture>
 								</figure>
 							</div>
-							<div class="introduction__item">
+							<div class="introduction__item introduction__item--content">
 								<div class="introduction__content">
-									<h3 class="introduction__label introduction__label--about title">ABOUT <span>HYDRA VR</span></h3>
+									<h3 class="introduction__label title">ABOUT <span>HYDRA VR</span></h3>
 									<div class="introduction__text introduction__text--bottom">
-										<p>Eget mi proin sed libero enim sed faucibus turpis. Nisl rhoncus mattis rhoncus urna neque viverra justo. Vivamus at augue eget arcu dictum. Ultrices gravida dictum fusce ut placerat orci. Aenean et tortor at risus viverra adipiscing at in. Mattis aliquam faucibus purus in massa. Est placerat in egestas erat imperdiet sed. Consequat semper viverra nam libero justo laoreet sit amet. Aliquam etiam erat velit scelerisque in dictum non consectetur a. Laoreet sit amet cursus sit amet. Vel eros donec ac odio tempor orci dapibus. Sem nulla pha retra diam sit amet nisl suscipit adipiscing bibendum. Leo a diam sollicitudi n tempor.</p>
+										<p>Eget mi proin sed libero enim sed faucibus turpis. Nisl rhoncus mattis rhoncus urna neque viverra justo. Vivamus at augue eget arcu dictum. Ultrices gravida dictum fusce ut placerat orci. Aenean et tortor at risus viverra adipiscing at in. Mattis aliquam faucibus purus in massa. Est placerat in egestas erat imperdiet sed. Consequat semper viverra nam libero justo laoreet sit amet. Aliquam etiam erat velit scelerisque in dictum non consectetur a. Laoreet sit amet cursus sit amet. Vel eros donec ac odio tempor orci dapibus. Sem nulla pha retra diam sit amet nisl suscipit adipiscing bibendum. Leo a diam sollicitudin tempor.</p>
 									</div>
-									<a class="introduction__link btn" target="_blank" href="#" rel="noopener noreferrer">LET’S GET IN TOUCH</a>
+									<a class="introduction__link btn" href="#join">LET’S GET IN TOUCH</a>
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
 			</section>
-			<section class="page__why why">
+			<section class="page__why why" id="services">
 				<div class="why__container">
 					<div class="why__top">
 						<h2 class="why__title title title--arrow">WHY BUILD <span>WITH HYDRA?</span></h2>
@@ -163,106 +165,116 @@
 						<div class="cards__slider swiper">
 							<div class="cards__wrapper swiper-wrapper">
 								<article class="cards__slide swiper-slide">
-									<figure class="cards__image">
+									<figure class="cards__figure">
 										<picture class="cards__picture">
 											<source srcset="img/why/img-01.webp" type="image/webp">
-											<img src="img/why/img-01.jpg" alt="Girl immersed in virtual reality, wearing a VR headset and holding wireless controllers">
+											<img src="img/why/img-01.jpg" width="190" height="190" loading="lazy" alt="Girl immersed in virtual reality, wearing a VR headset and holding wireless controllers">
 										</picture>
 									</figure>
 									<h3 class="cards__heading">SIMULATION</h3>
 									<div class="cards__text">
 										<p>Vitae sapien pellentesque habitant morbi nunc. Viverra aliquet porttitor rhoncus libero justo laoreet sit amet vitae.</p>
 									</div>
-									<a class="cards__link btn btn--small" href="#">TRY IT NOW</a>
+									<a class="cards__link btn btn--small" href="#join">TRY IT NOW</a>
 								</article>
 								<article class="cards__slide swiper-slide">
-									<figure class="cards__image">
+									<figure class="cards__figure">
 										<picture class="cards__picture">
 											<source srcset="img/why/img-02.webp" type="image/webp">
-											<img src="img/why/img-02.jpg" alt="Young man in a red hoodie testing virtual reality glasses">
+											<img src="img/why/img-02.jpg" width="190" height="190" loading="lazy" alt="Young man in a red hoodie testing virtual reality glasses">
 										</picture>
 									</figure>
 									<h3 class="cards__heading">EDUCATION</h3>
 									<div class="cards__text">
 										<p>Vitae sapien pellentesque habitant morbi nunc. Viverra aliquet porttitor rhoncus libero justo laoreet sit amet vitae.</p>
 									</div>
-									<a class="cards__link btn btn--small" href="#">TRY IT NOW</a>
+									<a class="cards__link btn btn--small" href="#join">TRY IT NOW</a>
 								</article>
 								<article class="cards__slide swiper-slide">
-									<figure class="cards__image">
+									<figure class="cards__figure">
 										<picture class="cards__picture">
 											<source srcset="img/why/img-03.webp" type="image/webp">
-											<img src="img/why/img-03.jpg" alt="Girl in VR glasses meditating in lotus position">
+											<img src="img/why/img-03.jpg" width="190" height="190" loading="lazy" alt="Girl in VR glasses meditating in lotus position">
 										</picture>
 									</figure>
 									<h3 class="cards__heading">SELF-CARE</h3>
 									<div class="cards__text">
 										<p>Vitae sapien pellentesque habitant morbi nunc. Viverra aliquet porttitor rhoncus libero justo laoreet sit amet vitae.</p>
 									</div>
-									<a class="cards__link btn btn--small" href="#">TRY IT NOW</a>
+									<a class="cards__link btn btn--small" href="#join">TRY IT NOW</a>
 								</article>
 								<article class="cards__slide swiper-slide">
-									<figure class="cards__image">
+									<figure class="cards__figure">
 										<picture class="cards__picture">
 											<source srcset="img/why/img-04.webp" type="image/webp">
-											<img src="img/why/img-04.jpg" alt="Man in VR glasses">
+											<img src="img/why/img-04.jpg" width="190" height="190" loading="lazy" alt="Man in VR glasses">
 										</picture>
 									</figure>
 									<h3 class="cards__heading">OUTDOOR</h3>
 									<div class="cards__text">
 										<p>Vitae sapien pellentesque habitant morbi nunc. Viverra aliquet porttitor rhoncus libero justo laoreet sit amet vitae.</p>
 									</div>
-									<a class="cards__link btn btn--small" href="#">TRY IT NOW</a>
+									<a class="cards__link btn btn--small" href="#join">TRY IT NOW</a>
 								</article>
 							</div>
 						</div>
 						<div class="cards__controls controls">
-							<button class="controls__arrow controls__arrow--prev" type="button" aria-label="Previous slide">
-								<img src="img/why/icon/arrow.svg" alt="" aria-hidden="true">
+							<button class="controls__arrow controls__arrow--cards controls__arrow--prev" type="button" aria-label="Previous slide">
+								<img src="img/why/icon/arrow.svg" width="11" height="19" alt="" aria-hidden="true">
 							</button>
-							<button class="controls__arrow controls__arrow--next" type="button" aria-label="Next slide">
-								<img src="img/why/icon/arrow.svg" alt="" aria-hidden="true">
+							<button class="controls__arrow  controls__arrow--cards controls__arrow--next" type="button" aria-label="Next slide">
+								<img src="img/why/icon/arrow.svg" width="11" height="19" alt="" aria-hidden="true">
 							</button>
 						</div>
 					</div>
 				</div>
 			</section>
-			<section class="page__partners partners">
+			<section class="page__partners partners" id="technologies">
 				<div class="partners__container">
 					<div class="partners__top">
 						<h2 class="partners__title title">TECHNOLOGIES & HARDWARE<span>USED BY HYDRA VR.</span></h2>
-						<div class="partners__image">
+						<figure class="partners__figure">
 							<picture class="partners__picture">
 								<source srcset="img/partners/bg-img-2.webp" type="image/webp">
-								<img class="partners__img" src="img/partners/bg-img-2.jpg" alt="A woman dressed in a black bodysuit is holding a camera, ready to take a photograph, showcasing her artistic intent">
+								<img class="partners__img" src="img/partners/bg-img-2.jpg" width="1286" height="303" loading="lazy" alt="A woman in a black bodysuit wearing a VR headset, immersed in virtual reality">
 							</picture>
-						</div>
-						<a class="partners__link link-partner" href="#form" aria-label="Go to registration form"><img src="img/arrow-big.svg" alt="" aria-hidden="true"></a>
+						</figure>
+						<a class="partners__link link-partner" href="#join" aria-label="Go to registration form">
+							<img src="img/arrow-big.svg" width="28" height="16" alt="" aria-hidden="true">
+						</a>
 					</div>
 					<div class="partners__bottom">
 						<div class="partners__slider swiper">
 							<div class="partners__wrapper swiper-wrapper">
-								<div class="partners__slide swiper-slide"><img src="img/partners/img-01.svg" alt="Unreal company logo"></div>
-								<div class="partners__slide swiper-slide"><img src="img/partners/img-02.svg" alt="Unity company logo"></div>
-								<div class="partners__slide swiper-slide"><img src="img/partners/img-03.svg" alt="Oculus company logo"></div>
-								<div class="partners__slide swiper-slide"><img src="img/partners/img-04.svg" alt="Vive company logo"></div>
+								<div class="partners__slide swiper-slide">
+									<img src="img/partners/img-01.svg" width="174" height="174" loading="lazy" alt="Unreal Engine">
+								</div>
+								<div class="partners__slide swiper-slide">
+									<img src="img/partners/img-02.svg" width="252" height="101" loading="lazy" alt="Unity">
+								</div>
+								<div class="partners__slide swiper-slide">
+									<img src="img/partners/img-03.svg" width="263" height="81" loading="lazy" alt="Oculus">
+								</div>
+								<div class="partners__slide swiper-slide">
+									<img src="img/partners/img-04.svg" width="282" height="87" loading="lazy" alt="Vive">
+								</div>
 							</div>
-							<div class="partners__controls controls-partners">
-								<button class="controls-partners__arrow controls-partners__arrow--prev" type="button" aria-label="Previous slide">
-									<img class="controls-partners__img" src="img/partners/icon/arrow.svg" alt="" aria-hidden="true">
-								</button>
-								<button class="controls-partners__arrow controls-partners__arrow--next" type="button" aria-label="Next slide">
-									<img class="controls-partners__img" src="img/partners/icon/arrow.svg" alt="" aria-hidden="true">
-								</button>
-							</div>
+						</div>
+						<div class="partners__controls controls">
+							<button class="controls__arrow controls__arrow--partners controls__arrow--partners-prev" type="button" aria-label="Previous slide">
+								<img src="img/why/icon/arrow.svg" width="11" height="19" alt="" aria-hidden="true">
+							</button>
+							<button class="controls__arrow controls__arrow--partners controls__arrow--partners-next" type="button" aria-label="Next slide">
+								<img src="img/why/icon/arrow.svg" width="11" height="19" alt="" aria-hidden="true">
+							</button>
 						</div>
 					</div>
 				</div>
 			</section>
-			<section class="page__build build">
+			<section class="page__build build" id="how-to">
 				<div class="build__container">
 					<div class="build__top">
-						<h2 class="build__title title title--arrow title--arrowb">HOW WE BUILD<span> WITH HYDRA VR?</span></h2>
+						<h2 class="build__title title title--arrow title--arrowb">HOW WE BUILD<span>WITH HYDRA VR?</span></h2>
 						<div class="build__text">
 							<p>Vitae sapien pellentesque habitant morbi tristique senectus et netus et. Feugiat nibh sed pulvinar proin gravida hendrerit lectus. Mi sit amet mauris commodo quis imperdiet massa tincidunt nunc. Viverra aliquet eget sit amet tellus. Ornare lectus sit amet est placerat in. Lectus magna fringilla urna porttitor rhoncus vitae.</p>
 						</div>
@@ -286,41 +298,25 @@
 									<span class="build__step"></span>
 									<h3 class="build__heading">Hydra VR <br> Deploy</h3>
 								</div>
-								<div class="build__slide swiper-slide">
-									<span class="build__step"></span>
-									<h3 class="build__heading">3D Conception <br> & Design</h3>
-								</div>
-								<div class="build__slide swiper-slide">
-									<span class="build__step"></span>
-									<h3 class="build__heading">Interaction <br> Design</h3>
-								</div>
-								<div class="build__slide swiper-slide">
-									<span class="build__step"></span>
-									<h3 class="build__heading">VR World <br> User Testing</h3>
-								</div>
-								<div class="build__slide swiper-slide">
-									<span class="build__step"></span>
-									<h3 class="build__heading">Hydra VR <br> Deploy</h3>
-								</div>
 							</div>
-							<div class="build__controls controls-build">
-								<button class="controls-build__arrow controls-build__arrow--prev" type="button" aria-label="Previous slide">
-									<img class="controls-build__img" src="img/build/icon/arrow.svg" alt="" aria-hidden="true">
-								</button>
-								<button class="controls-build__arrow controls-build__arrow--next" type="button" aria-label="Next slide">
-									<img class="controls-build__img" src="img/build/icon/arrow.svg" alt="" aria-hidden="true">
-								</button>
-							</div>
+						</div>
+						<div class="build__controls controls controls--build">
+							<button class="controls__arrow controls__arrow--build controls__arrow--build-prev" type="button" aria-label="Previous slide">
+								<img src="img/why/icon/arrow.svg" width="11" height="19" alt="" aria-hidden="true">
+							</button>
+							<button class="controls__arrow controls__arrow--build controls__arrow--build-next" type="button" aria-label="Next slide">
+								<img src="img/why/icon/arrow.svg" width="11" height="19" alt="" aria-hidden="true">
+							</button>
 						</div>
 					</div>
 				</div>
 			</section>
-			<section class="page__experience experience" id="form">
+			<section class="page__experience experience" id="join">
 				<div class="experience__container">
 					<div class="experience__body">
 						<div class="experience__header">
-							<h2 class="experience__title title">JOIN HYDRA</h2>
-							<h3 class="experience__subtitle">Let’s Build Your VR Experience</h3>
+							<h2 class="experience__title title title--experience">JOIN HYDRA</h2>
+							<h3 class="experience__subtitle">Let’s Build <span>Your VR Experience</span></h3>
 						</div>
 						<form class="experience__form form" action="#" method="post">
 							<div class="form__group ">
@@ -341,15 +337,17 @@
 							</div>
 							<div class="form__group">
 								<div class="form__item">
-									<input class="form__input" type="text" placeholder="Subject" name="form[subject]" required autocomplete="off" aria-label="Subject">
+									<input class="form__input" type="text" placeholder="Subject" name="form[subject]" autocomplete="off" aria-label="Subject">
 								</div>
 							</div>
-							<div class="form__group">
+							<div class="form__group form__group--margin">
 								<div class="form__item">
 									<textarea class="form__textarea" name="form[message]" placeholder="Tell Us Something..." aria-label="Message text"></textarea>
 								</div>
 							</div>
-							<button class="form__btn btn btn--form" type="submit">SEND TO HYDRA</button>
+							<div class="form__button">
+								<button class="form__btn btn btn--form" type="submit">SEND TO HYDRA</button>
+							</div>
 						</form>
 					</div>
 				</div>
@@ -358,83 +356,75 @@
 		<footer class="footer">
 			<div class="footer__container">
 				<div class="footer__top">
+					<div class="footer__logo logo-footer">
+						<a class="logo-footer__link" href="#top">
+							<img src="img/footer/big-logo.svg" width="185" height="187" loading="lazy" alt="Hydra Home">
+						</a>
+					</div>
 					<div class="footer__items">
-						<div class="footer__item">
-							<div class="footer__logo logo-footer">
-								<a class="logo-footer__link" href="#">
-									<img src="img/footer/big-logo.svg" alt="Hydra Logo">
-								</a>
-							</div>
-						</div>
-						<div class="footer__item">
-							<h4 class="footer__label">About</h4>
+						<div class="footer__item footer__item--nav">
 							<ul class="footer__list list-footer">
-								<li class="list-footer__item"><a class="list-footer__link" href="#">SERVICES</a></li>
-								<li class="list-footer__item"><a class="list-footer__link" href="#">TECHNOLOGIES</a></li>
-								<li class="list-footer__item"><a class="list-footer__link" href="#">HOW TO</a></li>
-								<li class="list-footer__item"><a class="list-footer__link" href="#">JOIN HYDRA</a></li>
+								<li class="list-footer__item"><a class="list-footer__link" href="#about">ABOUT</a></li>
+								<li class="list-footer__item"><a class="list-footer__link" href="#services">SERVICES</a></li>
+								<li class="list-footer__item"><a class="list-footer__link" href="#technologies">TECHNOLOGIES</a></li>
+								<li class="list-footer__item"><a class="list-footer__link" href="#how-to">HOW TO</a></li>
+								<li class="list-footer__item"><a class="list-footer__link" href="#join">JOIN HYDRA</a></li>
 							</ul>
-							<!-- <img src="img/footer/decor-line.svg" alt="" aria-hidden="true"> -->
 						</div>
-						<div class="footer__item">
-							<h4 class="footer__label">F.A.Q</h4>
+						<div class="footer__item footer__item--legal-nav">
 							<ul class="footer__list list-footer">
+								<li class="list-footer__item"><a class="list-footer__link" href="#">F.A.Q</a></li>
 								<li class="list-footer__item"><a class="list-footer__link" href="#">SITEMAP</a></li>
 								<li class="list-footer__item"><a class="list-footer__link" href="#">CONDITIONS</a></li>
 								<li class="list-footer__item"><a class="list-footer__link" href="#">LICENSES</a></li>
 							</ul>
-							<!-- <img src="img/footer/decor-line.svg" alt="" aria-hidden="true"> -->
 						</div>
-						<div class="footer__item">
-							<!-- <img src="img/footer/decor-line.svg" alt="" aria-hidden="true"> -->
-							<h4 class="footer__label footer__label--margin">SOCIALIZE WITH HYDRA</h4>
+						<div class="footer__item footer__item--social">
+							<div class="footer__label footer__label--margin">SOCIALIZE WITH HYDRA</div>
 							<ul class="footer__list social">
 								<li class="social__item">
 									<a class="social__link-item" href="#" target="_blank" aria-label="Go to Facebook" rel="noopener noreferrer">
-										<img src="img/footer/icons/facebook.svg" alt="Facebook">
+										<img src="img/footer/icons/facebook.svg" width="32" height="32" alt="" aria-hidden="true">
 									</a>
 								</li>
 								<li class="social__item">
 									<a class="social__link-item" href="#" target="_blank" aria-label="Go to Twitter" rel="noopener noreferrer">
-										<img src="img/footer/icons/twitter.svg" alt="Twitter">
+										<img src="img/footer/icons/twitter.svg" width="32" height="32" alt="" aria-hidden="true">
 									</a>
 								</li>
 								<li class="social__item">
-									<a class="social__link-item" href="#" target="_blank" aria-label="Go to Linkedin" rel="noopener noreferrer">
-										<img src="img/footer/icons/linkedin.svg" alt="Linkedin">
+									<a class="social__link-item" href="#" target="_blank" aria-label="Go to LinkedIn" rel="noopener noreferrer">
+										<img src="img/footer/icons/linkedin.svg" width="32" height="32" alt="" aria-hidden="true">
 									</a>
 								</li>
 								<li class="social__item">
-									<a class="social__link-item" href="#" target="_blank" aria-label="Go to Youtube" rel="noopener noreferrer">
-										<img src="img/footer/icons/youtube.svg" alt="Youtube">
+									<a class="social__link-item" href="#" target="_blank" aria-label="Go to YouTube" rel="noopener noreferrer">
+										<img src="img/footer/icons/youtube.svg" width="32" height="32" alt="" aria-hidden="true">
 									</a>
 								</li>
 								<li class="social__item">
 									<a class="social__link-item" href="#" target="_blank" aria-label="Go to Instagram" rel="noopener noreferrer">
-										<img src="img/footer/icons/instagram.svg" alt="Instagram">
+										<img src="img/footer/icons/instagram.svg" width="32" height="32" alt="" aria-hidden="true">
 									</a>
 								</li>
 								<li class="social__item">
 									<a class="social__link-item" href="#" target="_blank" aria-label="Go to Pinterest" rel="noopener noreferrer">
-										<img src="img/footer/icons/pinterest.svg" alt="Pinterest">
+										<img src="img/footer/icons/pinterest.svg" width="32" height="32" alt="" aria-hidden="true">
 									</a>
 								</li>
 							</ul>
-							<a class="footer__link btn btn--center" href="#">BUILD YOUR WORLD</a>
+							<a class="footer__link btn" href="#join">BUILD YOUR WORLD</a>
 						</div>
 					</div>
 				</div>
-				<div class="footer__bottom">
-					<div class="footer__copy">
-						<p><span>2026 © HYDRA LANDING PAGE</span> <span>- BY ZINE. E. FALOUTI -</span> <span>ALL RIGHTS RESERVED</span> </p>
-					</div>
+				<div class="footer__copy">
+					<p><span>2026 © HYDRA LANDING PAGE</span> <span>- BY ZINE. E. FALOUTI -</span> <span>ALL RIGHTS RESERVED</span> </p>
 				</div>
 			</div>
 		</footer>
 	</div>
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-	<script src="js/swiper-bundle.min.js"></script>
-	<script src="js/main.js"></script>
+	<script src="js/swiper-bundle.min.js" defer></script>
+	<script src="js/main.js" defer></script>
 </body>
 
 </html>

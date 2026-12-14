@@ -8,59 +8,30 @@
 	right: 0;
 	z-index: 50;
 	background-color: rgba($bgColor, 0);
-
 	&.scroll {
 		background-color: rgba($bgColor, 1);
 	}
 	// .header__container
 	&__container {
-		@include adaptiveValue("padding-top", 50, 10);
+		display: flex;
+		@include adaptiveValue("min-height", 163, 90);
+		@include adaptiveValue("padding-top", 50, 20);
 		padding-bottom: toRem(10);
+		position: relative;
 	}
 	// .header__body
 	&__body {
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		row-gap: toRem(20);
-		@include adaptiveValue("column-gap", 20, 10);
+		width: 100%;
+		@include adaptiveValue("column-gap", 200, 20, 0, 1500, $tablet);
 	}
 	// .header__logo
 	&__logo {
 	}
 	// .header__menu
 	&__menu {
-		@media (max-width: toEm($tablet)) {
-			position: fixed;
-			left: -100%;
-			top: 0;
-			width: 100%;
-			height: 100%;
-			overflow: auto;
-			background: rgba(13, 6, 13, 0.9);
-			transition: left 0.3s ease;
-			display: flex;
-			flex-direction: column;
-			row-gap: toRem(50);
-			padding-inline: toRem(15);
-			padding-bottom: toRem(30);
-			@include adaptiveValue("padding-top", 180, 120);
-			&::before {
-				content: "";
-				position: fixed;
-				z-index: 5;
-				top: 0;
-				left: -100%;
-				width: 100%;
-				@include adaptiveValue("min-height", 160, 80);
-				background-color: $bgColor;
-				transition: left 0.3s ease;
-			}
-			.menu-open &,
-			.menu-open &::before {
-				left: 0;
-			}
-		}
 	}
 	// .header__actions
 	&__actions {
@@ -73,88 +44,91 @@
 	position: relative;
 	z-index: 52;
 	display: flex;
-	flex-grow: 1;
 	flex-shrink: 0;
-	@media (max-width: toEm($tablet)) {
-		flex-grow: 0;
-	}
 	// .logo-group__link
 	&__link {
 		display: flex;
 		align-items: center;
 		column-gap: toRem(15);
+		border-radius: toRem(4);
+		&:focus-visible {
+			outline: toRem(2) solid $accentLight;
+			outline-offset: toRem(4);
+		}
 	}
 	&__figure {
-		@include adaptiveValue("width", 102, 69);
-		@include adaptiveValue("height", 103, 59);
+		@include adaptiveValue("width", 102, 69, 0, $maxWidthContainer, $tablet);
+		@include adaptiveValue("height", 103, 59, 0, $maxWidthContainer, $tablet);
 	}
 	&__label {
-		@include adaptiveValue("width", 76, 46);
-		@include adaptiveValue("height", 46, 42);
+		@include adaptiveValue("width", 76, 46, 0, $maxWidthContainer, $tablet);
+		@include adaptiveValue("height", 46, 28, 0, $maxWidthContainer, $tablet);
+		display: block;
+		@media (width > toEm($mobile)) and (width <= toEm(825)) {
+			display: none;
+		}
 	}
 }
 .menu {
 	display: flex;
 	align-items: center;
-	flex-grow: 1;
-	column-gap: toRem(20);
-	@media (max-width: toEm($tablet)) {
-		align-items: flex-start;
-	}
+	@include adaptiveValue("column-gap", 140, 30, 0, $maxWidthContainer, $mobile);
 	// .menu__body
 	&__body {
 		position: relative;
 		z-index: 2;
-		flex-grow: 1;
-		@media (max-width: toEm($tablet)) {
-			flex-grow: 0;
-		}
 		@media (max-width: toEm($mobile)) {
-			// position: fixed;
-			// left: -100%;
-			// top: 0;
-			// width: 100%;
-			// height: 100%;
-			// overflow: auto;
-			// background: rgba(13, 6, 13, 0.9);
-			// padding-inline: toRem(15);
-			// padding-bottom: toRem(20);
-			// transition: left 0.3s ease;
-			// row-gap: toRem(30);
-			// @include adaptiveValue("padding-top", 180, 130);
-			// &::before {
-			// 	content: "";
-			// 	position: fixed;
-			// 	z-index: 1;
-			// 	top: 0;
-			// 	left: 0;
-			// 	width: 100%;
-			// 	@include adaptiveValue("min-height", 160, 80);
-			// 	background: $bgColor;
-			// }
-			// .menu-open &,
-			// .menu-open &::before {
-			// 	left: 0;
-			// }
+			position: fixed;
+			z-index: -1;
+			left: -100%;
+			top: 0;
+			width: 100%;
+			height: 100%;
+			overflow: auto;
+			background: rgba(13, 6, 13, 0.9);
+			padding-inline: toRem(15);
+			padding-bottom: toRem(20);
+			@include adaptiveValue("padding-top", 180, 120);
+			visibility: hidden;
+			transition:
+				left 0.3s ease,
+				visibility 0.3s ease;
+			&::before {
+				content: "";
+				position: fixed;
+				z-index: 5;
+				top: 0;
+				left: -100%;
+				width: 100%;
+				@include adaptiveValue("min-height", 163, 90);
+				background: $bgColor;
+				transition: left 0.3s ease;
+			}
+			.menu-open &,
+			.menu-open &::before {
+				left: 0;
+				visibility: visible;
+			}
 		}
 	}
 	// .menu__list
 	&__list {
 		display: flex;
 		flex-wrap: wrap;
-		justify-content: center;
-		@include adaptiveValue("column-gap", 42, 10);
+		@include adaptiveValue("column-gap", 42, 20, 0, $maxWidthContainer, $mobile);
 		row-gap: toRem(10);
-		font-weight: 700;
-		text-transform: uppercase;
-
-		&:has(.menu__link:hover) .menu__link:not(:hover) {
-			opacity: 0.5;
-			transition: opacity 0.5s ease;
+		@media (any-hover: hover) and (any-pointer: fine) {
+			&:has(.menu__link:hover) .menu__link:not(:hover) {
+				opacity: 0.5;
+				transition: opacity 0.3s ease;
+			}
 		}
-		@media (max-width: toEm($tablet)) {
+		@media (max-width: toEm($mobile)) {
 			flex-direction: column;
 			gap: toRem(20);
+			&:not(:last-child) {
+				margin-bottom: toRem(35);
+			}
 		}
 	}
 	// .menu__item
@@ -162,12 +136,19 @@
 	}
 	// .menu__link
 	&__link {
-		@include typography("T");
+		font-size: toRem(12);
+		font-weight: 700;
 		transition: opacity 0.5s ease;
 		line-height: 1.25;
-		@media (max-width: toEm($tablet)) {
-			font-weight: 300;
-			font-size: toRem(18);
+		text-transform: uppercase;
+		border-radius: toRem(4);
+		@media (max-width: toEm($mobile)) {
+			font-weight: 400;
+			font-size: toRem(20);
+		}
+		&:focus-visible {
+			outline: toRem(2) solid $mainColor;
+			outline-offset: toRem(4);
 		}
 	}
 	// .menu__actions
@@ -180,16 +161,12 @@
 	display: flex;
 	flex-grow: 1;
 	flex-shrink: 0;
-	justify-content: flex-end;
 	position: relative;
 	z-index: 2;
-	@media (max-width: toEm($tablet)) {
-		justify-content: center;
-		flex-grow: 0;
-		width: 100%;
-	}
-	@media (max-width: toEm(380)) {
+	align-items: center;
+	@media (max-width: toEm($mobileSmall)) {
 		flex-wrap: wrap;
+		justify-content: center;
 	}
 	// .actions__link
 	&__link {
@@ -197,13 +174,13 @@
 		align-items: center;
 		flex: 0 0 toRem(155);
 		justify-content: center;
-
 		position: relative;
 		z-index: 1;
 		overflow: hidden;
-		@include typography("T");
-		@include adaptiveValue("padding-block", 14.5, 12);
-		@include adaptiveValue("padding-inline", 35, 25);
+		font-size: toRem(12);
+		font-weight: 700;
+		@include adaptiveValue("padding-block", 14.5, 5);
+		@include adaptiveValue("padding-inline", 20, 10);
 		border-radius: toRem(40);
 		border: toRem(2) solid transparent;
 		border-color: $mainColor;
@@ -229,7 +206,11 @@
 				visibility 0.3s ease,
 				border-color 0.3s ease;
 		}
-		@media (any-hover: hover), (any-pointer: fine) {
+		&:focus-visible {
+			outline: toRem(2) solid $mainColor;
+			outline-offset: toRem(3);
+		}
+		@media (any-hover: hover) and (any-pointer: fine) {
 			&:hover {
 				color: $bgColor;
 				border-color: #8176af;
@@ -242,8 +223,12 @@
 		@media (max-width: toEm($tablet)) {
 			text-align: center;
 			background-color: rgba($bgColor, 0.9);
-			border-color: rgba(255, 255, 255, 0.2);
-			flex: 0 1 toRem(280);
+			flex: 0 1 auto;
+		}
+		@media (max-width: toEm($mobileSmall)) {
+			flex: 0 1 toRem(290);
+			border-color: rgba(255, 255, 255, 0.5);
+			@include adaptiveValue("padding-block", 14.5, 10);
 		}
 	}
 }
@@ -254,6 +239,11 @@
 	height: toRem(26);
 	flex: 0 0 toRem(33);
 	position: relative;
+	border-radius: toRem(4);
+	&:focus-visible {
+		outline: toRem(2) solid $accentLight;
+		outline-offset: toRem(3);
+	}
 	z-index: 53;
 	&::after,
 	&::before,
@@ -264,7 +254,7 @@
 		height: toRem(3);
 		right: 0;
 		transition: all 0.2s ease;
-		background: linear-gradient(90deg, #c0b7e8 -15.79%, #8176af 100%);
+		background: linear-gradient(90deg, $accentLight -15.79%, $accentDark 100%);
 		border-radius: toRem(40);
 	}
 	span {
@@ -285,7 +275,6 @@
 		}
 		&::after,
 		&::before {
-			// top: toRem(12);
 			top: calc(50% - toRem(1.5));
 		}
 		&::before {
@@ -296,7 +285,7 @@
 			transform: rotate(45deg);
 		}
 	}
-	@media (max-width: toEm($tablet)) {
+	@media (max-width: toEm($mobile)) {
 		display: block;
 	}
 }

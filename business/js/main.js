@@ -188,7 +188,7 @@ window.addEventListener('scroll', function () {
 });
 //end
 //=================================================================================================================================
-// Ansmation appearence cards
+// Animation appearence cards
 window.addEventListener("load", () => {
 	const animItems = document.querySelectorAll("._anim-items");
 

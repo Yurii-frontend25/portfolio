@@ -1,164 +1,291 @@
 "use strict"
-document.addEventListener('click', documentActions)
+//=================================================================================================================================
+document.addEventListener('click', documentActions);
 
 function documentActions(e) {
-	const targetElement = e.target
+	const targetElement = e.target;
+	const iconMenu = document.querySelector('.icon-menu');
 
 	if (targetElement.closest('.icon-menu')) {
-		document.body.classList.toggle('menu-open')
+		const isOpen = document.body.classList.toggle('menu-open');
+		if (iconMenu) {
+			iconMenu.setAttribute('aria-expanded', isOpen);
+		}
+	}
+
+	if (targetElement.closest('.menu__body a') && document.body.classList.contains('menu-open')) {
+		document.body.classList.remove('menu-open');
+		if (iconMenu) {
+			iconMenu.setAttribute('aria-expanded', 'false');
+		}
 	}
 }
-//=================================================================================================================================
-//header-scroll working function
-// window.addEventListener('scroll', function () {
-// 	scrollY > 0 ? document.querySelector('.header').classList.add('scroll') : document.querySelector('.header').classList.remove('scroll');
-// });
-//end
 //=================================================================================================================================
 const header = document.querySelector('.header');
 
 if (header) {
-	window.addEventListener('scroll', function () {
-		// Клас додається, якщо scrollY > 0, і видаляється, якщо scrollY === 0
+	const toggleHeaderScroll = () => {
 		header.classList.toggle('scroll', window.scrollY > 0);
+	};
+	window.addEventListener('scroll', toggleHeaderScroll, { passive: true });
+	toggleHeaderScroll();
+}
+// =================================================
+// Contacts slider
+if (document.querySelector('.contacts__slider')) {
+	new Swiper('.contacts__slider', {
+		observer: true,
+		observeParents: true,
+		speed: 700,
+		spaceBetween: 10,
+		navigation: {
+			nextEl: '.controls-contacts__arrow--next',
+			prevEl: '.controls-contacts__arrow--prev',
+		},
+		keyboard: {
+			enabled: true,
+		},
+		breakpoints: {
+			320: {
+				slidesPerView: 1,
+				allowTouchMove: true,
+			},
+			702: {
+				slidesPerView: 2,
+				allowTouchMove: true,
+			},
+			// 961: {
+			// 	slidesPerView: 3,
+			// 	allowTouchMove: false,
+			// },
+			993: {
+				slidesPerView: 3,
+				allowTouchMove: false,
+			},
+
+		},
 	});
 }
 // =================================================
-const contactsSlider = new Swiper('.contacts__slider', {
-	// autoplay: {
-	//    delay: 6000
-	// },
-	observer: true,
-	observeParents: true,
-	// grabCursor: true,
-	speed: 800,
-	// loop: true,
-	// autoHeight: true,
-	// parallax: true,
-	// loopAdditionalSlides: 3,
-	// watchOverFlow: true,
-	// slidesPerView: 3,
-	loopedSlides: 3,
-	spaceBetween: 10,
-	// preloadImage: false,
-	navigation: {
-		nextEl: '.controls-contacts__arrow--next',
-		prevEl: '.controls-contacts__arrow--prev'
-	},
-	keyboard: {
-		enabled: true,
-	},
-	breakpoints: {
-		320: {
-			slidesPerView: 1,
-			slidesPerGroup: 1,
-			allowTouchMove: true,
+// Why slider
+if (document.querySelector('.cards__slider')) {
+	new Swiper('.cards__slider', {
+		observer: true,
+		observeParents: true,
+		grabCursor: true,
+		speed: 700,
+		watchOverflow: true,
+		spaceBetween: 15,
+		allowTouchMove: true,
+		navigation: {
+			nextEl: '.controls__arrow--next',
+			prevEl: '.controls__arrow--prev',
+		},
+		breakpoints: {
+			600: {
+				slidesPerView: 2,
+				allowTouchMove: true,
+			},
+			901: {
+				slidesPerView: 3,
+				allowTouchMove: true,
+			},
+			1300: {
+				slidesPerView: 4,
+				allowTouchMove: false,
+			},
+		},
+	});
+}
+// =================================================
+// Partners slider
+if (document.querySelector('.partners__slider')) {
+	new Swiper('.partners__slider', {
+		observer: true,
+		observeParents: true,
+		grabCursor: true,
+		speed: 700,
+		watchOverflow: true,
+		spaceBetween: 10,
+		slidesPerView: 1,
+		navigation: {
+			nextEl: '.controls__arrow--partners-next',
+			prevEl: '.controls__arrow--partners-prev',
+		},
+		breakpoints: {
+			650: {
+				slidesPerView: 2,
+				spaceBetween: 15,
+			},
+			961: {
+				slidesPerView: 3,
+				spaceBetween: 20,
+			},
+			1201: {
+				slidesPerView: 4,
+				spaceBetween: 20,
+				allowTouchMove: false,
+			},
+		},
+	});
+}
+// =================================================
+// Build slider
+if (document.querySelector('.build__slider')) {
+	new Swiper('.build__slider', {
+		observer: true,
+		observeParents: true,
+		slidesPerView: 1,
+		grabCursor: true,
+		speed: 700,
+		autoHeight: true,
+		watchOverflow: true,
+		spaceBetween: 10,
+		navigation: {
+			nextEl: '.controls__arrow--build-next',
+			prevEl: '.controls__arrow--build-prev',
+		},
+		breakpoints: {
+			675: {
+				slidesPerView: 2,
+			},
+			992: {
+				slidesPerView: 3,
+			},
+			1201: {
+				slidesPerView: 4,
+				allowTouchMove: false,
+			},
+		},
+	});
+}
+//==================================================
+/**
+ * Dynamic Adaptive
+ * Объект-обертка, чтобы не создавать глобальных переменных
+ */
+window.DynamicAdapt = (function () {
 
-		},
-		681: {
-			slidesPerView: 2,
-			slidesPerGroup: 1,
-			allowTouchMove: true,
-		},
-		961: {
-			slidesPerView: 3,
-			slidesPerGroup: 1,
-			allowTouchMove: true,
-		},
-		1300: {
-			slidesPerView: 3,
-			// slidesPerGroup: 3,
-			// slidesPerGroup: 1,
-			allowTouchMove: false,
-		},
-	},
-});
-// =================================================
-const whySlider = new Swiper('.cards__slider', {
-	observer: true,
-	observeParents: true,
-	grabCursor: true,
-	speed: 800,
-	watchOverflow: true,
-	spaceBetween: 15,
-	preloadImages: false,
-	allowTouchMove: true,
-	navigation: {
-		nextEl: '.controls__arrow--next',
-		prevEl: '.controls__arrow--prev'
-	},
-	breakpoints: {
-		600: {
-			slidesPerView: 2,
-			allowTouchMove: true,
-		},
-		901: {
-			slidesPerView: 3,
-			allowTouchMove: true,
-		},
-		1300: {
-			slidesPerView: 4,
-			allowTouchMove: false,
-		},
-	},
-});
-// =================================================
-const partnersSlider = new Swiper('.partners__slider', {
-	observer: true,
-	observeParents: true,
-	grabCursor: true,
-	speed: 800,
-	// loop: true,
-	// autoHeight: true,
-	watchOverflow: true,
-	spaceBetween: 10,
-	preloadImages: false,
-	slidesPerView: 1,
-	navigation: {
-		nextEl: '.controls-partners__arrow--next',
-		prevEl: '.controls-partners__arrow--prev'
-	},
-	breakpoints: {
-		650: {
-			slidesPerView: 2,
-			spaceBetween: 15,
-		},
-		960: {
-			slidesPerView: 3,
-			spaceBetween: 20,
-		},
-		1201: {
-			slidesPerView: 4,
-			spaceBetween: 20,
-		},
-	},
-});
-// =================================================
-const buildSlider = new Swiper('.build__slider', {
-	observer: true,
-	observeParents: true,
-	slidesPerView: 1,
-	grabCursor: true,
-	speed: 800,
-	// loop: true,
-	autoHeight: true,
-	watchOverflow: true,
-	spaceBetween: 10,
-	preloadImages: false,
-	navigation: {
-		nextEl: '.controls-build__arrow--next',
-		prevEl: '.controls-build__arrow--prev'
-	},
-	breakpoints: {
-		650: {
-			slidesPerView: 2,
-		},
-		960: {
-			slidesPerView: 3,
-		},
-		1200: {
-			slidesPerView: 4,
-		},
-	},
-});
+	/**
+	 * Основная функция инициализации
+	 * @param {'min' | 'max'} type 
+	 */
+	function init(type = 'max') {
+		const CLASS_NAME = '_dynamic_adapt_';
+		const ATTR_NAME = 'data-da';
+
+		// Вспомогательные утилиты
+		const isNumber = (value) => !isNaN(value) && value !== '' && value !== null;
+		const getIndexInParent = (el, parent) => Array.prototype.indexOf.call(parent.children, el);
+
+		// Логика перемещения назад
+		const moveBack = (dNode) => {
+			const { parent, element, index } = dNode;
+			element.classList.remove(CLASS_NAME);
+			const targetChild = parent.children[index];
+
+			if (index >= 0 && targetChild) {
+				targetChild.before(element);
+			} else {
+				parent.append(element);
+			}
+		};
+
+		// Логика перемещения вперед
+		const moveTo = (dNode) => {
+			const { to, element, order } = dNode;
+			dNode.index = getIndexInParent(element, element.parentElement);
+			element.classList.add(CLASS_NAME);
+
+			if (order === 'last' || order >= to.children.length) {
+				to.append(element);
+				return;
+			}
+			if (order === 'first') {
+				to.prepend(element);
+				return;
+			}
+			to.children[order].before(element);
+		};
+
+		// Сортировка узлов
+		const sortDNodes = (items) => {
+			const isMin = type === 'min';
+			return [...items].sort((a, b) => {
+				if (a.breakpoint === b.breakpoint) {
+					if (a.order === b.order) return 0;
+					if (a.order === 'first' || b.order === 'last') return isMin ? 1 : -1;
+					if (a.order === 'last' || b.order === 'first') return isMin ? -1 : 1;
+					return 0;
+				}
+				return isMin ? a.breakpoint - b.breakpoint : b.breakpoint - a.breakpoint;
+			});
+		};
+
+		// Сбор всех элементов с атрибутом
+		const getDNodes = () => {
+			const elements = document.querySelectorAll('[' + ATTR_NAME + ']');
+			const result = [];
+
+			for (let i = 0; i < elements.length; i++) {
+				const el = elements[i];
+				const attr = el.getAttribute(ATTR_NAME);
+				if (!attr) continue;
+
+				const parts = attr.split(',').map((val) => val.trim());
+				const toSelector = parts[0];
+				const breakpoint = parts[1] || '767';
+				const order = parts[2] || 'last';
+
+				const to = document.querySelector(toSelector);
+
+				if (to && el.parentElement) {
+					result.push({
+						parent: el.parentElement,
+						element: el,
+						to: to,
+						breakpoint: breakpoint,
+						order: isNumber(order) ? Number(order) : order,
+						index: -1,
+					});
+				}
+			}
+			return sortDNodes(result);
+		};
+
+		const dNodes = getDNodes();
+
+		// Создание уникальных медиа-запросов
+		const uniqPoints = [...new Set(dNodes.map(node => node.breakpoint))];
+
+		uniqPoints.forEach(breakpoint => {
+			const query = '(' + type + '-width: ' + breakpoint + 'px)';
+			const matchMedia = window.matchMedia(query);
+			const filteredNodes = dNodes.filter(node => node.breakpoint === breakpoint);
+
+			const handler = () => {
+				if (matchMedia.matches) {
+					filteredNodes.forEach(moveTo);
+				} else {
+					// Важно: возвращаем элементы в обратном порядке для корректности индексов
+					[...filteredNodes].reverse().forEach(node => {
+						if (node.element.classList.contains(CLASS_NAME)) {
+							moveBack(node);
+						}
+					});
+				}
+			};
+			matchMedia.addEventListener('change', handler);
+			handler();
+		});
+	}
+
+	// Публичный метод для запуска
+	return {
+		run: init
+	};
+})();
+
+// Запуск:
+DynamicAdapt.run('max')
 
