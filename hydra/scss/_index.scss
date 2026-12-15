@@ -512,6 +512,7 @@
 	}
 	// .cards__figure
 	&__figure {
+		width: 100%;
 		flex-shrink: 0;
 		max-width: toRem(219);
 		margin-bottom: toRem(16);
