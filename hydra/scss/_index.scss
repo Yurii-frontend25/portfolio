@@ -29,8 +29,12 @@
 	}
 	// .page__experience
 	&__experience {
-		@include adaptiveValue("margin-bottom", 120, 60); //80
+		@include adaptiveValue("margin-bottom", 120, 60);
 	}
+}
+// ======================================================================
+section[id] {
+	@include adaptiveValue("scroll-margin-top", 163, 90);
 }
 // ======================================================================
 // Hero Section

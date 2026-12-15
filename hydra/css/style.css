@@ -28,11 +28,6 @@ img {
   max-width: 100%;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
 html,
 body {
   height: 100%;
@@ -1160,6 +1155,22 @@ label {
 @media (max-width: 20em) {
   .page__experience {
     margin-bottom: 60px;
+  }
+}
+
+@media (min-width: 81.25em) {
+  section[id] {
+    scroll-margin-top: 163px;
+  }
+}
+@media (min-width: 20em) and (max-width: 81.25em) {
+  section[id] {
+    scroll-margin-top: clamp( 90px , 66.1632653061px  +  7.4489795918vw , 163px );
+  }
+}
+@media (max-width: 20em) {
+  section[id] {
+    scroll-margin-top: 90px;
   }
 }
 
@@ -3406,6 +3417,11 @@ label {
   outline-offset: 0.1875rem;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
 body {
   color: #fff;
   background-color: #302c42;

@@ -9,6 +9,11 @@
 @use "_index";
 @use "_footer";
 // =========================================
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
 body {
 	color: $mainColor;
 	background-color: $bgColor;
