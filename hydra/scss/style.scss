@@ -6,16 +6,13 @@
 @use "_settings" as *;
 // =========================================
 @use "_header";
-@use "_home";
+@use "_index";
 @use "_footer";
 // =========================================
-
-// $fontSize: toRem(16);
 body {
 	color: $mainColor;
 	background-color: $bgColor;
 	font-family: $fontFamily;
-	// font-size: $fontSize;
 	&.menu-open {
 		overflow: hidden;
 		touch-action: none;

@@ -801,9 +801,7 @@ label {
 }
 @media (any-hover: hover) and (any-pointer: fine) {
   .menu__list:has(.menu__link:hover) .menu__link:not(:hover) {
-    opacity: 0.5;
-    -webkit-transition: opacity 0.3s ease;
-    transition: opacity 0.3s ease;
+    color: #c0b7e8;
   }
 }
 @media (max-width: 47.99875em) {
@@ -826,6 +824,8 @@ label {
   line-height: 1.25;
   text-transform: uppercase;
   border-radius: 0.25rem;
+  -webkit-transition: color 0.3s ease;
+  transition: color 0.3s ease;
 }
 @media (max-width: 47.99875em) {
   .menu__link {

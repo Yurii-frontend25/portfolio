@@ -119,8 +119,7 @@
 		row-gap: toRem(10);
 		@media (any-hover: hover) and (any-pointer: fine) {
 			&:has(.menu__link:hover) .menu__link:not(:hover) {
-				opacity: 0.5;
-				transition: opacity 0.3s ease;
+				color: $accentLight;
 			}
 		}
 		@media (max-width: toEm($mobile)) {
@@ -142,6 +141,7 @@
 		line-height: 1.25;
 		text-transform: uppercase;
 		border-radius: toRem(4);
+		transition: color 0.3s ease;
 		@media (max-width: toEm($mobile)) {
 			font-weight: 400;
 			font-size: toRem(20);
