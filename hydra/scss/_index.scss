@@ -503,14 +503,16 @@
 		&.swiper-slide {
 			display: flex;
 			flex-direction: column;
-			padding: toRem(23) toRem(25) toRem(40) toRem(25);
-			background: radial-gradient(50% 50% at 50% 50%, #433d60 0%, #211e2e 100%);
-			border-radius: toRem(40);
 			align-items: center;
+			height: auto;
+			padding: toRem(23) toRem(25) toRem(40) toRem(25);
+			border-radius: toRem(40);
+			background: radial-gradient(50% 50% at 50% 50%, #433d60 0%, #211e2e 100%);
 		}
 	}
 	// .cards__figure
 	&__figure {
+		flex-shrink: 0;
 		max-width: toRem(219);
 		margin-bottom: toRem(16);
 		border-radius: 50%;
