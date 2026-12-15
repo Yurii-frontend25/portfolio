@@ -87,17 +87,16 @@
 			margin-bottom: toRem(36);
 		}
 		@media (max-width: toEm(430)) {
-			//430
 			text-align: center;
 		}
 	}
 	// .hero__start
 	&__start {
-		background: linear-gradient(91.57deg, #c0b7e8 0%, #8176af);
+		background: linear-gradient(91.57deg, $accentLight 0%, $accentDark);
 	}
 	// .hero__end
 	&__end {
-		background: linear-gradient(91.57deg, #8176af 0%, #c0b7e8 120%);
+		background: linear-gradient(91.57deg, $accentDark 0%, $accentLight 120%);
 	}
 	&__start,
 	&__end {
@@ -134,7 +133,7 @@
 		aspect-ratio: 490 / 426;
 		background: rgba(0, 0, 0, 0.13);
 		border-radius: toRem(100) toRem(100) toRem(100) toRem(240);
-		border: toRem(1) solid black;
+		border: toRem(1) solid #000;
 		@include adaptiveValue("padding", 16, 10);
 		img {
 			width: 100%;
@@ -176,7 +175,7 @@
 	position: relative;
 	overflow: hidden;
 	background: radial-gradient(50% 2900.76% at 50% 53.89%, rgba(58, 52, 86, 0.95) 0%, #211e2e 100%);
-	box-shadow: toRem(0) toRem(4) toRem(4) rgba(192, 183, 232, 0.01);
+	box-shadow: 0 toRem(4) toRem(4) rgba(192, 183, 232, 0.01);
 	border-radius: toRem(90);
 	@include adaptiveValue("padding-block", 28, 15);
 	padding-right: toRem(30);
@@ -203,7 +202,7 @@
 	&__body {
 		display: flex;
 		align-items: center;
-		@include adaptiveValue("column-gap", 15, 5);
+		@include adaptiveValue("column-gap", 15, 10);
 		@include adaptiveValue("min-height", 110, 60);
 		img {
 			flex-shrink: 0;
@@ -211,33 +210,32 @@
 		address {
 			font-style: normal;
 		}
-		@media (max-width: toEm(1026)) {
+		@media (max-width: toEm(1031)) {
 			justify-content: center;
 		}
 
 		&--visit {
 			@media (max-width: toEm(960)) {
-				padding-left: toRem(10);
+				padding-left: toRem(5);
 			}
 			img {
-				@include adaptiveValue("height", 61, 45, 0, $containerWidth, 390);
+				@include adaptiveValue("height", 61, 45, 0, $containerWidth, 430);
 				width: auto;
 			}
 		}
 		&--phone {
-			@include adaptiveValue("padding-left", 47, 10);
+			@include adaptiveValue("padding-left", 47, 5);
 			img {
-				@include adaptiveValue("width", 59, 45, 0, $containerWidth, 390);
-				@include adaptiveValue("height", 65, 45, 0, $containerWidth, 390);
-				// aspect-ratio: 1;
+				@include adaptiveValue("width", 59, 45, 0, $containerWidth, 430);
+				@include adaptiveValue("height", 65, 45, 0, $containerWidth, 430);
 			}
 		}
 		&--email {
-			@include adaptiveValue("padding-left", 50, 10);
+			@include adaptiveValue("padding-left", 50, 5);
 			img {
-				@include adaptiveValue("width", 65, 45, 0, $containerWidth, 390);
-				// aspect-ratio: 1;
-				@include adaptiveValue("height", 65, 45, 0, $containerWidth, 390);
+				@include adaptiveValue("width", 65, 45, 0, $containerWidth, 430);
+
+				@include adaptiveValue("height", 65, 45, 0, $containerWidth, 430);
 			}
 		}
 	}
@@ -252,7 +250,7 @@
 		&:not(:last-child) {
 			@include adaptiveValue("margin-bottom", 10, 2);
 		}
-		@media (max-width: toEm(390)) {
+		@media (max-width: toEm(430)) {
 			display: none;
 		}
 	}
@@ -294,7 +292,7 @@
 		align-items: center;
 		justify-content: center;
 		transition: opacity 0.3s ease;
-		@media (max-width: toEm(1026)) {
+		@media (max-width: toEm(1031)) {
 			display: inline-flex;
 		}
 		// .controls-contacts__arrow--prev
@@ -325,7 +323,7 @@
 		@media (max-width: toEm(1160)) {
 			background-position: center toRem(320);
 		}
-		@media (max-width: toEm(430)) {
+		@media (max-width: toEm(925)) {
 			background: none;
 		}
 	}
@@ -377,7 +375,7 @@
 		flex-wrap: wrap;
 		justify-content: space-between;
 		gap: toRem(30);
-		@media (max-width: toEm(925)) {
+		@media (width < toEm(893)) {
 			justify-content: center;
 		}
 	}
@@ -390,7 +388,7 @@
 		&--content {
 			flex: 1 1 0;
 			max-width: toRem(630);
-			@media (max-width: toEm(925)) {
+			@media (width < toEm(893)) {
 				flex: 1 1 auto;
 				max-width: 100%;
 			}
@@ -509,7 +507,6 @@
 			background: radial-gradient(50% 50% at 50% 50%, #433d60 0%, #211e2e 100%);
 			border-radius: toRem(40);
 			align-items: center;
-			// gap: toRem(5);
 		}
 	}
 	// .cards__figure
@@ -705,7 +702,7 @@
 		outline: toRem(2) solid $accentLight;
 		outline-offset: toRem(2);
 	}
-	@media (max-width: toEm(390)) {
+	@media (max-width: toEm(430)) {
 		display: none;
 	}
 }
@@ -814,7 +811,7 @@
 		@media (max-width: toEm($mobile)) {
 			max-width: toRem(215);
 		}
-		@media (max-width: toEm(390)) {
+		@media (max-width: toEm(430)) {
 			background: none;
 			padding-left: 0;
 			text-align: center;
@@ -845,7 +842,7 @@
 		@include adaptiveValue("padding-bottom", 84, 65);
 		@include adaptiveValue("padding-inline", 106, 25);
 		background: radial-gradient(50% 50% at 50% 50%, #403a5f 0%, #211e2e 100%);
-		box-shadow: toRem(0) toRem(4) toRem(4) rgba(0, 0, 0, 0.25);
+		box-shadow: 0 toRem(4) toRem(4) rgba(0, 0, 0, 0.25);
 		border-radius: toRem(100);
 		@media (max-width: toEm($mobile)) {
 			border-radius: toRem(40);
@@ -881,7 +878,7 @@
 		line-height: 1.22;
 		text-align: center;
 		span {
-			@media (max-width: toEm(390)) {
+			@media (max-width: toEm(430)) {
 				display: block;
 			}
 		}

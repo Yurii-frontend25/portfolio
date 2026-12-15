@@ -19,11 +19,11 @@ function initSliders() {
 					slidesPerView: 1,
 					allowTouchMove: true,
 				},
-				702: {
+				717: {
 					slidesPerView: 2,
 					allowTouchMove: true,
 				},
-				1027: {
+				1032: {
 					slidesPerView: 3,
 					allowTouchMove: false,
 				},

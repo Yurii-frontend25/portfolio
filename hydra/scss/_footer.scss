@@ -15,10 +15,6 @@
 		background-repeat: no-repeat;
 		width: 200%;
 		height: 150%;
-
-		// @media (max-width: toEm(1760)) {
-		// 	left: toRem(220);
-
 		@media (max-width: toEm(1660)) {
 			left: toRem(150);
 		}
@@ -124,7 +120,7 @@
 		}
 		&--nav,
 		&--legal-nav {
-			@media (width <= toEm(390)) {
+			@media (width <= toEm(430)) {
 				display: none;
 			}
 		}
