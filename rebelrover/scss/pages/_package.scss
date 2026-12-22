@@ -163,7 +163,6 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		// @include adaptiveValue("column-gap", 56, 10, 0, $containerWidth, $containerWidth);
 		@include adaptiveValue("column-gap", 56, 10, 0, $maxWidthContainer, $containerWidth);
 		row-gap: toRem(20);
 	}
