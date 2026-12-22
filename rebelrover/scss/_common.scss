@@ -18,7 +18,7 @@
 body {
 	@include typography("def");
 	font-family: $fontFamily;
-	overflow-x: hidden;
+	// overflow-x: clip;
 	.menu-open & {
 		overflow: hidden;
 		touch-action: none;
@@ -35,14 +35,3 @@ body {
 	flex-grow: 1;
 }
 // =======================================================================================================================
-// main > *:not(.hero),
-// footer {
-// 	content-visibility: auto;
-// 	contain-intrinsic-size: auto 500px;
-// }
-// .swiper {
-// 	overflow: hidden;
-// }
-// .swiper-wrapper {
-// 	display: flex;
-// }

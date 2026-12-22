@@ -14,14 +14,10 @@
 		inset: 0;
 		z-index: -1;
 		background-color: rgba(18, 11, 11, 0.51);
-		backdrop-filter: blur(toRem(0));
-		transition:
-			backdrop-filter 0.3s ease,
-			background-color 0.3s ease;
+		transition: background-color 0.3s ease;
 	}
 	&.scroll::before {
-		background-color: rgba(18, 11, 11, 0.7);
-		backdrop-filter: blur(toRem(7));
+		background-color: rgba(18, 11, 11, 0.85);
 	}
 	// .header__container
 	&__container {

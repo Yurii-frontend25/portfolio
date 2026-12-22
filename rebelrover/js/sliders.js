@@ -5,14 +5,10 @@
 function initSliders() {
 	if (document.querySelector('.explore__slider')) {
 		new Swiper('.explore__slider', {
-			centeredSlides: true,
+			speed: 500,
 			loop: true,
-			observer: true,
-			observeParents: true,
 			slidesPerView: 1,
-			slidesPerGroup: 1,
 			spaceBetween: 15,
-			initialSlide: 1,
 			navigation: {
 				nextEl: '.explore__arrow--next',
 				prevEl: '.explore__arrow--prev',
@@ -24,7 +20,6 @@ function initSliders() {
 			breakpoints: {
 				576: {
 					slidesPerView: 2,
-					spaceBetween: 15,
 				},
 				961: {
 					slidesPerView: 3,
@@ -37,12 +32,9 @@ function initSliders() {
 
 	if (document.querySelector('.why__slider')) {
 		new Swiper('.why__slider', {
-			observer: true,
-			observeParents: true,
+			speed: 500,
 			slidesPerView: 1,
-			slidesPerGroup: 1,
 			spaceBetween: 15,
-			roundLengths: true,
 			navigation: {
 				nextEl: '.why__arrow--next',
 				prevEl: '.why__arrow--prev',
@@ -73,12 +65,8 @@ function initSliders() {
 
 	if (document.querySelector('.testimonial__slider')) {
 		new Swiper('.testimonial__slider', {
-			observer: true,
-			observeParents: true,
-			slidesPerGroup: 1,
+			speed: 500,
 			spaceBetween: 15,
-			roundLengths: true,
-
 			navigation: {
 				nextEl: '.testimonial__arrow--next',
 				prevEl: '.testimonial__arrow--prev',
@@ -133,7 +121,7 @@ function initSlidersOnVisible() {
 				document.body.appendChild(script);
 			}
 		},
-		{ rootMargin: '250px' }
+		{ rootMargin: '500px' }
 	);
 
 	sliders.forEach((slider) => observer.observe(slider));
