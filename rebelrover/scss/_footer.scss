@@ -14,23 +14,22 @@
 		column-gap: toRem(30);
 		@include adaptiveValue("padding-top", 90, 20);
 		@include adaptiveValue("padding-bottom", 70, 20);
-		@media (max-width: toEm(868)) {
+		@media (max-width: toEm(912)) {
 			flex-wrap: wrap;
 		}
 	}
 	// .footer__box
 	&__box {
-		flex-grow: 1;
 		max-width: toRem(436);
-		@media (max-width: toEm(868)) {
+		width: 100%;
+		@media (max-width: toEm(912)) {
 			max-width: 100%;
 		}
 	}
 	// .footer__logo
 	&__logo {
 		max-width: toRem(378);
-		aspect-ratio: 378 / 91;
-		width: 100%;
+		aspect-ratio: auto;
 		&:not(:last-child) {
 			margin-bottom: toRem(5);
 		}
@@ -45,8 +44,8 @@
 	}
 	// .footer__img-logo
 	&__img-logo {
-		max-width: 100%;
-		aspect-ratio: auto;
+		width: 100%;
+		@include adaptiveValue("height", 91, 50);
 		object-fit: contain;
 	}
 	// .footer__text
@@ -66,7 +65,7 @@
 		@media (max-width: toEm(1135)) {
 			grid-template-columns: toRem(235) toRem(120) toRem(173);
 		}
-		@media (max-width: toEm(868)) {
+		@media (max-width: toEm(912)) {
 			max-width: 100%;
 			grid-template-columns: toRem(210) toRem(110) toRem(173);
 		}
