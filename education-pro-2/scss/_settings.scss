@@ -101,7 +101,7 @@ $responsiveType: 1;
 
 @mixin typography($size: "def", $weight: 400, $adapt: 1, $sizeMob: 0) {
 	$fontSize: 16;
-	$fontSizeMob: 16;
+	$fontSizeMob: 14;
 	$fontWeight: $weight;
 
 	@if ($size == "h1") {
