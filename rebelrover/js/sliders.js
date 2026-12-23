@@ -96,7 +96,7 @@ function initSliders() {
 					spaceBetween: 20,
 				},
 				1300: {
-					slidesPerView: 3.24,
+					slidesPerView: 3.27,
 					spaceBetween: 43,
 				},
 			},

@@ -478,7 +478,7 @@
 	height: 100%;
 	@media (any-hover: none) {
 		.item-explore__wrapper {
-			height: toRem(316);
+			max-height: toRem(316);
 			border-bottom-left-radius: 0;
 			border-bottom-right-radius: 0;
 		}
@@ -492,7 +492,7 @@
 		&:has(.item-explore__body:hover),
 		&:focus-within {
 			.item-explore__wrapper {
-				height: toRem(316);
+				max-height: toRem(316);
 				border-bottom-left-radius: 0;
 				border-bottom-right-radius: 0;
 			}
@@ -508,11 +508,11 @@
 
 	// .item-explore__wrapper
 	&__wrapper {
-		height: toRem(361);
+		max-height: toRem(361);
 		border-radius: toRem(10);
 		overflow: hidden;
 		transition:
-			height 0.3s ease,
+			max-height 0.3s,
 			border-radius 0.3s ease;
 	}
 
@@ -525,7 +525,7 @@
 	// .item-explore__img
 	&__img {
 		width: 100%;
-		height: 100%;
+		max-height: 100%;
 		object-fit: cover;
 	}
 	// .item-explore__body
@@ -939,8 +939,6 @@
 	&__slide {
 		&.swiper-slide {
 			height: auto;
-			box-shadow: toRem(0) toRem(10) toRem(25) rgba(0, 0, 0, 0.1);
-			max-width: toRem(399);
 		}
 	}
 	// .testimonial__item
@@ -948,6 +946,7 @@
 	}
 }
 .item-testimonial {
+	max-width: toRem(399);
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -957,6 +956,7 @@
 	@include adaptiveValue("padding-top", 100, 25);
 	@include adaptiveValue("padding-bottom", 44, 15);
 	@include adaptiveValue("padding-inline", 54, 10);
+	box-shadow: toRem(0) toRem(10) toRem(25) rgba(0, 0, 0, 0.1);
 
 	// .item-testimonial__body
 	&__body {
