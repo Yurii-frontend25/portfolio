@@ -2577,7 +2577,7 @@ body {
      -moz-column-gap: 1.25rem;
           column-gap: 1.25rem;
 }
-@media (max-width: 54.25em) {
+@media (max-width: 60.5625em) {
   .blockquote__items {
     -webkit-box-pack: center;
         -ms-flex-pack: center;
@@ -2596,7 +2596,7 @@ body {
       -ms-flex: 1 1 0px;
           flex: 1 1 0;
 }
-@media (max-width: 54.25em) {
+@media (max-width: 60.5625em) {
   .blockquote__item--info {
     max-width: 100%;
     -webkit-box-flex: 1;
