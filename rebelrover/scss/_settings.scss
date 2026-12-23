@@ -103,24 +103,6 @@ $responsiveType: 1;
 	$fontSize: 18;
 	$fontSizeMob: 15;
 
-	// @if ($size == "T") {
-	// 	$fontSize: 12;
-	// }
-	// @if ($size == "S") {
-	// 	$fontSize: 14;
-	// }
-	// @if ($size == "M") {
-	// 	$fontSize: 16;
-	// 	$fontSizeMob: 14;
-	// }
-	// @if ($size == "L") {
-	// 	$fontSize: 18;
-	// 	$fontSizeMob: 14;
-	// }
-	// @if ($size == "XL") {
-	// 	$fontSize: 20;
-	// 	$fontSizeMob: 18;
-	// }
 	@if ($size == "h1") {
 		$fontSize: 90;
 		$fontSizeMob: 56;

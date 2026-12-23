@@ -18,7 +18,7 @@
 body {
 	@include typography("def");
 	font-family: $fontFamily;
-	// overflow-x: clip;
+	overflow-x: clip;
 	.menu-open & {
 		overflow: hidden;
 		touch-action: none;
