@@ -8,36 +8,23 @@
 	}
 	// .footer__inner
 	&__inner {
-		@include adaptiveValue("margin-bottom", 66, 30);
+		display: flex;
+		flex-direction: column;
+		gap: toRem(30);
+		@include adaptiveValue("padding-bottom", 66, 30);
 	}
 	// .footer__top-content
 	&__top-content {
-		max-width: toRem(1040);
-		&:not(:last-child) {
-			@include adaptiveValue("margin-bottom", 30, 20);
-		}
 	}
 	// .footer__body
 	&__body {
 		display: flex;
-		column-gap: toRem(32);
-		row-gap: toRem(20);
 		flex-wrap: wrap;
+		@include adaptiveValue("column-gap", 64, 20);
+		row-gap: toRem(20);
 	}
 	// .footer__logo
 	&__logo {
-		flex-shrink: 0;
-	}
-	// .footer__box
-	&__box {
-		flex-grow: 1;
-		display: flex;
-		justify-content: space-between;
-		column-gap: toRem(30);
-		row-gap: toRem(30);
-		@media (width < toEm(640)) {
-			flex-wrap: wrap;
-		}
 	}
 	// .footer__contacts
 	&__contacts {
@@ -45,30 +32,36 @@
 	// .footer__links
 	&__links {
 		display: flex;
-		@include adaptiveValue("column-gap", 90, 20);
-		@media (width < toEm(942)) {
-			justify-content: space-evenly;
-			flex-grow: 1;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		row-gap: toRem(30);
+		@include adaptiveValue("column-gap", 130, 20, 0, $containerWidth, $tablet);
+		@media (width <= toEm(865)) {
+			width: 100%;
 		}
+	}
+	//.footer__address
+	&__address {
+		font-style: normal;
 	}
 	// .footer__list
 	&__list {
-		&:nth-child(1) {
+		&--company {
 			flex: 0 0 toRem(105);
-			@media (width < toEm(640)) {
-				flex-shrink: 1;
-			}
-			@media (max-width: toEm($mobileSmall)) {
-				flex-basis: 100%;
-			}
 		}
-		&:nth-child(2) {
+
+		&--services {
 			flex: 0 0 toRem(190);
-			@media (width < toEm(640)) {
+		}
+		&--company,
+		&--services {
+			@media (width <= toEm(665)) {
 				flex-shrink: 1;
+				flex-grow: 1;
+				max-width: calc(50% - toRem(10));
 			}
 			@media (max-width: toEm($mobileSmall)) {
-				flex-basis: 100%;
+				flex-basis: auto;
 			}
 		}
 	}
@@ -86,15 +79,16 @@
 		line-height: 1.66;
 		opacity: 0.75;
 		transition: color 0.3s ease;
+		border-radius: toRem(4);
 		@media (any-hover: hover) and (any-pointer: fine) {
 			&:hover {
 				color: var(--violete-color);
+				text-decoration-line: underline;
 			}
 		}
 		&:focus-visible {
 			outline: toRem(2) solid var(--violete-color);
 			outline-offset: toRem(2);
-			border-radius: toRem(10);
 		}
 	}
 	// .footer__bottom
@@ -103,7 +97,7 @@
 		align-items: center;
 		justify-content: flex-end;
 		@include adaptiveValue("column-gap", 250, 20);
-		@media (max-width: toEm($mobile)) {
+		@media (max-width: toEm(865)) {
 			justify-content: space-between;
 		}
 		@media (max-width: toEm($mobileSmall)) {
@@ -130,60 +124,49 @@
 }
 .contacts-footer {
 	max-width: toRem(300);
-	@media (width < toEm(640)) {
+	@media (width <= toEm(665)) {
 		max-width: 100%;
-	}
-	> * {
-		&:not(:last-child):first-child {
-			@include adaptiveValue("margin-bottom", 50, 20);
-		}
-		&:not(:last-child) {
-			@include adaptiveValue("margin-bottom", 26, 15);
-		}
 	}
 	// .contacts-footer__item
 	&__item {
+		&:not(:last-child) {
+			@include adaptiveValue("margin-bottom", 26, 15);
+		}
+		&:first-child:not(:last-child) {
+			@include adaptiveValue("margin-bottom", 50, 20);
+		}
 	}
 	// .contacts-footer__link-address
 	&__link-location {
-		@include adaptiveValue("font-size", 20, 18);
+		@include adaptiveValue("font-size", 19, 14, 0, $containerWidth, $tablet);
 		line-height: 1.45;
-		font-style: normal;
+	}
+	&__link-location,
+	&__link-phone,
+	&__link-email {
+		border-radius: toRem(4);
 		transition: color 0.3s ease;
 		&:focus-visible {
 			outline: toRem(2) solid var(--violete-color);
-			outline-offset: toRem(2);
-			border-radius: toRem(10);
+			outline-offset: toRem(4);
+			text-decoration-line: none;
 		}
 		@media (any-hover: hover) and (any-pointer: fine) {
 			&:hover {
 				color: var(--violete-color);
 			}
 		}
-	}
-	// .contacts-footer__address
-	&__location {
 	}
 	// .contacts-footer__link-phone
 	&__link-phone,
 	&__link-email {
-		@include adaptiveValue("font-size", 18, 16);
+		@include adaptiveValue("font-size", 18, 14, 0, $containerWidth, $tablet);
 		text-decoration-line: underline;
 		text-decoration-color: var(--violete-color);
 		text-underline-offset: toRem(6);
 		text-decoration-thickness: toRem(1);
-		font-style: normal;
 		transition: color 0.3s ease;
-		&:focus-visible {
-			outline: toRem(2) solid var(--violete-color);
-			outline-offset: toRem(2);
-			border-radius: toRem(10);
-		}
-		@media (any-hover: hover) and (any-pointer: fine) {
-			&:hover {
-				color: var(--violete-color);
-			}
-		}
+		border-radius: toRem(4);
 	}
 	// .contacts-footer__phone
 	&__phone {

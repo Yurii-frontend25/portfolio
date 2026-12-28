@@ -196,66 +196,17 @@ DynamicAdapt.run('max')
 // });
 //=================================================================================================================================
 //header-scroll working function
-window.addEventListener('scroll', function () {
-	scrollY > 0 ? document.querySelector('.header').classList.add('scroll') : document.querySelector('.header').classList.remove('scroll');
-});
+// header-scroll
+const header = document.querySelector('.header');
+function handleHeaderScroll() {
+	if (!header) return;
+	header.classList.toggle('scroll', window.scrollY > 20);
+}
+window.addEventListener('scroll', handleHeaderScroll, { passive: true });
+handleHeaderScroll();
 //end
 //====================================================================================================
-//const experienceSlider = new Swiper('.experience__slider', {
-// autoplay: {
-// 	delay: 6000
-// },
-//observer: true,
-//observeParents: true,
-// grabCursor: true,
-//speed: 800,
-// loop: true,
-//autoHeight: true,
-//parallax: true,
-// loopAdditionalSlides: 3,
-// watchOverFlow: true,
-// spaceBetween: 38,
-// preloadImage: false,
-//pagination: {
-// el: '.',
-// clickable: true,
-//},
-// navigation: {
-// 	nextEl: '.controls__arrow--prev',
-// 	prevEl: '.controls__arrow--next'
-// },
-// keyboard: {
-// 	enabled: true,
-// },
-//breakpoints: {
-// 320: {
-// 	slidesPerView: 1,
-// 	slidesPerGroup: 1,
-// 	spaceBetween: 15,
 
-// },
-// 481: {
-// 	slidesPerView: 2,
-// 	slidesPerGroup: 1,
-// 	spaceBetween: 15,
-// },
-// 681: {
-// 	slidesPerView: 2,
-// 	slidesPerGroup: 1,
-// 	spaceBetween: 15,
-// },
-// 961: {
-// 	slidesPerView: 3,
-// 	slidesPerGroup: 1,
-// 	spaceBetween: 21,
-// },
-// 1300: {
-// 	slidesPerView: 1,
-// 	slidesPerGroup: 1,
-// 	spaceBetween: 20,
-// },
-//},
-//});
 //===============================================
 // window.onload = function () {
 // 	const text = "Transforming words across borders"; // Ваш заголовок

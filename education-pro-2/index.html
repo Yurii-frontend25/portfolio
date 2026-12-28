@@ -3,23 +3,28 @@
 
 <head>
 	<meta charset="UTF-8">
+	<meta name="description" content="Education Pro — professional translation and tailored content solutions trusted by 4,000+ companies. Elevate your brand message across global borders.">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="stylesheet" href="css/style.css">
-	<title>Education Pro-2</title>
+	<link rel="icon" type="image/png" href="img/favicon/favicon-96x96.png" sizes="96x96">
+	<link rel="icon" type="image/svg+xml" href="img/favicon/favicon.svg">
+	<link rel="shortcut icon" href="img/favicon/favicon.ico">
+	<link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png">
+	<title>Education Pro — Professional Translation & Tailored Content Solutions</title>
 </head>
 
 <body>
-	<div class="wrapper">
+	<div class="wrapper" id="top">
 		<header class="header">
 			<div class="header__container">
 				<div class="header__body">
 					<div class="header__logo logo">
-						<a class="logo__link" href="#">
-							<img class="logo__img-link" src="img/logo.svg" alt="Logo icon">
+						<a class="logo__link" href="#top">
+							<img class="logo__img-link" src="img/logo.svg" width="180" height="52" alt="Education Pro logo">
 						</a>
 					</div>
 					<div class="header__menu menu">
-						<nav class="menu__body">
+						<nav class="menu__body" aria-label="Main navigation">
 							<ul class="menu__list">
 								<li class="menu__item"><a class="menu__link" href="#">About</a></li>
 								<li class="menu__item"><a class="menu__link" href="#">Services</a></li>
@@ -30,8 +35,10 @@
 						</nav>
 					</div>
 					<div class="header__actions">
-						<a class="header__button btn btn--small" href="#" target="_blank" rel="noopener noreferrer">Get Quote</a>
-						<button class="header__icon icon-menu" type="button"><span></span></button>
+						<a class="header__button btn btn--small" href="#">Get Quote</a>
+						<button class="header__icon icon-menu" type="button" aria-label="Open menu" aria-expanded="false">
+							<span></span>
+						</button>
 					</div>
 				</div>
 			</div>
@@ -44,11 +51,11 @@
 						<div class="hero__text text text--white">
 							<p>Elevate your Brand's message with Tailored Content Solutions. Experience Creative Excellence and Reach Your Audience Effectively. Connect with us to get started!</p>
 						</div>
-						<a class="hero__button btn btn--big-dark" href="#" target="_blank">Book free consultation</a>
+						<a class="hero__button btn btn--big-dark" href="#">Book free consultation</a>
 					</div>
-					<picture class="hero__picture">
+					<picture class="hero__picture" aria-hidden="true">
 						<source srcset="img/hero/hero-bg.webp" type="image/webp">
-						<img class="hero__img" src="img/hero/hero-bg.png" alt="">
+						<img class="hero__img" src="img/hero/hero-bg.png" alt="" width="200" height="113" fetchpriority="high">
 					</picture>
 				</div>
 			</section>
@@ -58,19 +65,19 @@
 						<div class="trusted__label">Trusted by 4,000+ companies</div>
 						<ul class="trusted__items">
 							<li class="trusted__item">
-								<img class="trusted__img" src="img/trusted/logo-01.svg" alt="Boltshift company logo">
+								<img class="trusted__img" src="img/trusted/logo-01.svg" width="170" height="48" alt="Boltshift company">
 							</li>
 							<li class="trusted__item">
-								<img class="trusted__img" src="img/trusted/logo-02.svg" alt="Lightbox company logo">
+								<img class="trusted__img" src="img/trusted/logo-02.svg" width="167" height="48" alt="Lightbox company">
 							</li>
 							<li class="trusted__item">
-								<img class="trusted__img" src="img/trusted/logo-03.svg" alt="FeatherDev company logo">
+								<img class="trusted__img" src="img/trusted/logo-03.svg" width="198" height="48" alt="FeatherDev company">
 							</li>
 							<li class="trusted__item">
-								<img class="trusted__img" src="img/trusted/logo-04.svg" alt="Spherule company logo">
+								<img class="trusted__img" src="img/trusted/logo-04.svg" width="166" height="48" alt="Spherule company">
 							</li>
 							<li class="trusted__item">
-								<img class="trusted__img" src="img/trusted/logo-05.svg" alt="GlobalBank company logo">
+								<img class="trusted__img" src="img/trusted/logo-05.svg" width="197" height="48" alt="GlobalBank company">
 							</li>
 						</ul>
 					</div>
@@ -83,12 +90,12 @@
 							<div class="experience__content">
 								<div class="experience__label">Expert Team with Years of Experience</div>
 								<h2 class="experience__title title title--white-big">Quality Translation Services ensuring Customer Delight!</h2>
-								<a class="experience__button btn btn--medium" href="#" target="_blank" rel="noopener noreferrer">Get Quote</a>
+								<a class="experience__button btn btn--medium" href="#">Get Quote</a>
 							</div>
 							<figure class="experience__figure">
 								<picture class="experience__picture">
 									<source srcset="img/experience/img-01.webp" type="image/webp">
-									<img class="experience__img" src="img/experience/img-01.jpg" alt="A woman in a green sweater and glasses is holding a book and smiling">
+									<img class="experience__img" src="img/experience/img-01.jpg" width="569" height="636" loading="lazy" alt="A woman in a green sweater and glasses is holding a book and smiling">
 								</picture>
 							</figure>
 						</div>
@@ -106,10 +113,7 @@
 										<p>We are leading IT services and Consulting Company that provides innovative solutions to businesses of all sizes. Our comprehensive suite of services includes IT-enabled services, Content Creation, Translation, Localization, Content management, Digital Marketing, and Social Media Management.</p>
 									</div>
 								</div>
-								<div class="solution__item">
-									<span class="solution__learning">E-learning</span>
-									<span class="solution__reading">Proofreading</span>
-								</div>
+								<div class="solution__item solution__item--decor"></div>
 							</div>
 						</div>
 					</div>
@@ -117,35 +121,35 @@
 			</section>
 			<div class="page__proof proof">
 				<div class="proof__container">
-					<div class="proof__cards">
-						<div class="proof__card">
+					<ul class="proof__cards">
+						<li class="proof__card">
 							<div class="proof__icon">
-								<img class="proof__img" src="img/proof/icon-01.svg" alt="Icon decor">
+								<img class="proof__img" src="img/proof/icon-01.svg" alt="" width="43" height="40" aria-hidden="true">
 							</div>
 							<div class="proof__body">
 								<div class="proof__label">10000+ Native Translators</div>
 								<div class="proof__text">Technical, Medical, IT, Market Research, IT</div>
 							</div>
-						</div>
-						<div class="proof__card">
+						</li>
+						<li class="proof__card">
 							<div class="proof__icon">
-								<img class="proof__img" src="img/proof/icon-02.svg" alt="Icon decor">
+								<img class="proof__img" src="img/proof/icon-02.svg" alt="" width="44" height="31" aria-hidden="true">
 							</div>
 							<div class="proof__body">
 								<div class="proof__label">ISO 9001, 15100, 27001</div>
 								<div class="proof__text">ISO certified translation services</div>
 							</div>
-						</div>
-						<div class="proof__card">
+						</li>
+						<li class="proof__card">
 							<div class="proof__icon">
-								<img class="proof__img" src="img/proof/icon-01.svg" alt="Icon decor">
+								<img class="proof__img" src="img/proof/icon-01.svg" alt="" width="43" height="40" aria-hidden="true">
 							</div>
 							<div class="proof__body">
 								<div class="proof__label">150+ Languages</div>
 								<div class="proof__text">All International and Indian languages offered</div>
 							</div>
-						</div>
-					</div>
+						</li>
+					</ul>
 				</div>
 			</div>
 			<section class="page__partner partner">
@@ -154,11 +158,11 @@
 					</h2>
 					<div class="partner__body">
 						<div class="partner__images">
-							<img class="partner__map" src="img/partner/map-1.svg" alt="">
+							<img class="partner__map" src="img/partner/map-base.webp" width="624" height="428" loading="lazy" decoding="async" alt="" aria-hidden="true">
 							<figure class="partner__figure">
 								<picture class="partner__picture">
 									<source srcset="img/partner/flags.webp" type="image/webp">
-									<img class="partner__img" src="img/partner/flags.png" alt="A collection of various flags displayed in circular shapes, representing different countries and cultures">
+									<img class="partner__img" src="img/partner/flags.png" width="624" height="333" loading="lazy" decoding="async" alt="A collection of various flags displayed in circular shapes, representing different countries and cultures">
 								</picture>
 							</figure>
 						</div>
@@ -176,7 +180,7 @@
 									<div class="list-partner__content">
 										<h3 class="list-partner__title">What we do</h3>
 										<div class="list-partner__text text">
-											<p>We offer a comprehensive suite of services designed to empower your business and drive sustainable success. Our team of experts provides personalized solutions tailored to your unique needs. </p>
+											<p>We offer a comprehensive suite of services designed to empower your business and drive sustainable success. Our team of experts provides personalized solutions tailored to your unique needs.</p>
 										</div>
 									</div>
 								</li>
@@ -198,17 +202,17 @@
 					<div class="quality__body">
 						<div class="quality__label">Convinced what you read about us</div>
 						<h2 class="quality__title title title--white">Get high quality language services</h2>
-						<a class="quality__button btn btn--big" href="#" target="_blank" rel="noopener noreferrer">Post your reqirements</a>
+						<a class="quality__button btn btn--big" href="#"> Post your requirements </a>
 					</div>
 				</div>
 			</section>
 			<picture class="page__picture page__picture--orange">
-				<source srcset="img/spot-01.webp" type="image/webp">
-				<img class="page__img" src="img/spot-01.png" alt="">
+				<source srcset="img/spot-3.webp" type="image/webp">
+				<img class="page__img" src="img/spot-3.png" alt="" loading="lazy" aria-hidden="true">
 			</picture>
-			<picture class="page__picture page__picture--violete">
-				<source srcset="img/spot-02.webp" type="image/webp">
-				<img class="page__img" src="img/spot-02.png" alt="">
+			<picture class="page__picture page__picture--violet">
+				<source srcset="img/spot-4.webp" type="image/webp">
+				<img class="page__img" src="img/spot-4.png" alt="" width="400" height="887" loading="lazy" aria-hidden="true">
 			</picture>
 		</main>
 		<footer class="footer">
@@ -217,91 +221,51 @@
 					<div class="footer__top-content">
 						<div class="footer__body">
 							<div class="footer__logo logo">
-								<a class="logo__link" href="#">
-									<img class="logo__img-link" src="img/logo.svg" alt="Logo icon">
+								<a class="logo__link" href="#top">
+									<img class="logo__img-link" src="img/logo.svg" width="180" height="52" alt="Education Pro logo">
 								</a>
 							</div>
-							<div class="footer__box">
-								<ul class="footer__contacts contacts-footer">
-									<li class="contacts-footer__item">
-										<address class="contacts-footer__location">
+							<div class="footer__links">
+								<address class="footer__address">
+									<ul class="footer__contacts contacts-footer">
+										<li class="contacts-footer__item">
 											<a class="contacts-footer__link-location" href="#" target="_blank" rel="noopener noreferrer">1304, 13th floor, Skyline Plaza-1, Tower-9, International Business Bay-2 Lucknow, Uttar Pradesh 226030 </a>
-										</address>
-									</li>
-									<li class="contacts-footer__item">
-										<address class="contacts-footer__phone">
-											<a class="contacts-footer__link-phone" href="tel:+12345678900" target="_blank" rel="noopener noreferrer"> +1 234 567 8900 </a>
-										</address>
-									</li>
-									<li class="contacts-footer__item">
-										<address class="contacts-footer__email">
-											<a class="contacts-footer__link-email" href="mailto:contact@educationpro.com" target="_blank" rel="noopener noreferrer"> contact@educationpro.com </a>
-										</address>
-									</li>
+										</li>
+										<li class="contacts-footer__item">
+											<a class="contacts-footer__link-phone" href="tel:+12345678900"> +1 234 567 8900 </a>
+										</li>
+										<li class="contacts-footer__item">
+											<a class="contacts-footer__link-email" href="mailto:contact@educationpro.com"> contact@educationpro.com </a>
+										</li>
+									</ul>
+								</address>
+								<ul class="footer__list footer__list--company">
+									<li class="footer__item"><a class="footer__link" href="#">About Us</a></li>
+									<li class="footer__item"><a class="footer__link" href="#">Privacy</a></li>
+									<li class="footer__item"><a class="footer__link" href="#">Terms</a></li>
+									<li class="footer__item"><a class="footer__link" href="#">Services</a></li>
+									<li class="footer__item"><a class="footer__link" href="#">Quality Policy</a></li>
+									<li class="footer__item"><a class="footer__link" href="#">Languages</a></li>
+									<li class="footer__item"><a class="footer__link" href="#">Contact</a></li>
+									<li class="footer__item"><a class="footer__link" href="#">Faq</a></li>
+									<li class="footer__item"><a class="footer__link" href="#">Blog</a></li>
 								</ul>
-								<div class="footer__links">
-									<ul class="footer__list">
-										<li class="footer__item">
-											<a class="footer__link" href="#">About Us</a>
-										</li>
-										<li class="footer__item">
-											<a class="footer__link" href="#" target="_blank" rel="noopener noreferrer">Privacy</a>
-										</li>
-										<li class="footer__item">
-											<a class="footer__link" href="#" target="_blank" rel="noopener noreferrer">Terms</a>
-										</li>
-										<li class="footer__item">
-											<a class="footer__link" href="#" target="_blank" rel="noopener noreferrer">Services</a>
-										</li>
-										<li class="footer__item">
-											<a class="footer__link" href="#" target="_blank" rel="noopener noreferrer">Quality Policy</a>
-										</li>
-										<li class="footer__item">
-											<a class="footer__link" href="#" target="_blank" rel="noopener noreferrer">Languages</a>
-										</li>
-										<li class="footer__item">
-											<a class="footer__link" href="#" target="_blank" rel="noopener noreferrer">Contact</a>
-										</li>
-										<li class="footer__item">
-											<a class="footer__link" href="#" target="_blank" rel="noopener noreferrer">Faq</a>
-										</li>
-										<li class="footer__item">
-											<a class="footer__link" href="#" target="_blank" rel="noopener noreferrer">Blog</a>
-										</li>
-									</ul>
-									<ul class="footer__list">
-										<li class="footer__item">
-											<a class="footer__link" href="#" target="_blank" rel="noopener noreferrer"> INDUSTRIES</a>
-										</li>
-										<li class="footer__item">
-											<a class="footer__link" href="#" target="_blank" rel="noopener noreferrer">Banking & Finance</a>
-										</li>
-										<li class="footer__item">
-											<a class="footer__link" href="#" target="_blank" rel="noopener noreferrer">Games</a>
-										</li>
-										<li class="footer__item">
-											<a class="footer__link" href="#" target="_blank" rel="noopener noreferrer"> Industrial Manufacturing </a>
-										</li>
-										<li class="footer__item">
-											<a class="footer__link" href="#" target="_blank" rel="noopener noreferrer">Legal Services</a>
-										</li>
-										<li class="footer__item">
-											<a class="footer__link" href="#" target="_blank" rel="noopener noreferrer">Life Sciences</a>
-										</li>
-										<li class="footer__item">
-											<a class="footer__link" href="#" target="_blank" rel="noopener noreferrer">INSIGHTS</a>
-										</li>
-										<li class="footer__item">
-											<a class="footer__link" href="#" target="_blank" rel="noopener noreferrer">WEBINARS</a>
-										</li>
-									</ul>
-								</div>
+								<ul class="footer__list footer__list--services">
+									<li class="footer__item"><a class="footer__link" href="#"> INDUSTRIES</a></li>
+									<li class="footer__item"><a class="footer__link" href="#">Banking & Finance</a></li>
+									<li class="footer__item"><a class="footer__link" href="#">Games</a></li>
+									<li class="footer__item"><a class="footer__link" href="#"> Industrial Manufacturing </a></li>
+									<li class="footer__item"><a class="footer__link" href="#">Legal Services</a></li>
+									<li class="footer__item"><a class="footer__link" href="#">Life Sciences</a></li>
+									<li class="footer__item"><a class="footer__link" href="#">INSIGHTS</a></li>
+									<li class="footer__item"><a class="footer__link" href="#">WEBINARS</a></li>
+								</ul>
 							</div>
 						</div>
 					</div>
 					<div class="footer__bottom">
 						<div class="footer__copy"> © 2025 Educationpro. All rights reserved. </div>
-						<a class="footer__button btn btn--round" href="#" rel="noopener noreferrer"></a>
+						<a class="footer__button btn btn--round" href="#top" aria-label="Go up"></a>
 					</div>
 				</div>
 			</div>

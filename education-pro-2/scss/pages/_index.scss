@@ -2,54 +2,87 @@
 @use "../settings" as *;
 @use "../vars" as *;
 // =======================================================================================================================
-// Hero section
+// Pages
 .page {
 	position: relative;
 	&__picture {
+		position: absolute;
+		z-index: -1;
+		pointer-events: none;
 		&--orange {
-			position: absolute;
 			top: 22%;
-			left: toRem(0);
-			z-index: -1;
+			left: 0;
+			.page__img {
+				width: toRem(630);
+			}
 		}
-		&--violete {
-			position: absolute;
-			bottom: -14%;
-			right: toRem(0);
-			z-index: -1;
+		&--violet {
+			bottom: -15%;
+			right: 0;
+			.page__img {
+				width: toRem(750);
+			}
+			@media (width < toEm(768)) {
+				bottom: -8%;
+				opacity: 0.75;
+			}
 		}
 	}
 	&__img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
+		display: block;
+		// width: 100%;
+		height: auto;
+		// object-fit: cover;
 	}
 	// .page__hero
 	&__hero {
-		position: relative;
+		@include adaptiveValue("margin-bottom", 80, 30);
+	}
+	// .page__trusted
+	&__trusted {
+		@include adaptiveValue("margin-bottom", 35, 30);
+	}
+	// .page__experience
+	&__experience {
+		@include adaptiveValue("margin-bottom", 90, 30);
+	}
+	// .page__solution
+	&__solution {
+		@include adaptiveValue("margin-bottom", 60, 30);
+	}
+	// .page__proof
+	&__proof {
+		@include adaptiveValue("margin-bottom", 120, 30);
+	}
+	// .page__partner
+	&__partner {
+		@include adaptiveValue("margin-bottom", 143, 30);
+	}
+	// .page__quality
+	&__quality {
+		@include adaptiveValue("margin-bottom", 140, 30);
 	}
 }
+// =======================================================================================================================
+// Hero section
 .hero {
+	position: relative;
 	// .hero__container
 	&__container {
 	}
-
 	// .hero__body
 	&__body {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		align-self: flex-start;
 		flex: 0 1 toRem(1026);
-		position: relative;
-		z-index: 10;
+		// position: relative;
+		// z-index: 10;
 		@include adaptiveValue("padding-top", 175, 90);
-		@include adaptiveValue("padding-bottom", 80, 25);
 		@media (min-width: toEm($mobileSmall)) {
 			text-align: center;
 		}
 		> * {
-			animation: fadeInUp 1.1s ease-in forwards;
 			&:not(:last-child) {
 				@include adaptiveValue("margin-bottom", 24, 15);
 			}
@@ -62,17 +95,13 @@
 		}
 		@media (width <= toEm(1280)) {
 			&.title {
-				text-shadow:
-					toRem(-7) toRem(42) toRem(17) rgba(0, 0, 0, 0),
-					toRem(-4) toRem(24) toRem(14) rgba(0, 0, 0, 0),
-					toRem(-2) toRem(11) toRem(11) rgba(0, 0, 0, 0),
-					toRem(0) toRem(0) toRem(6) rgba(0, 0, 0, 0.7);
+				// text-shadow: toRem(0) toRem(0) toRem(6) rgba(0, 0, 0, 0.7);
+				// text-shadow: 0 toRem(2) toRem(12) rgba(24, 18, 38, 0.45);
 			}
 		}
 	}
 	// .hero__text
 	&__text {
-		display: flex;
 		letter-spacing: toEm(0.2);
 		max-width: toRem(746);
 		> p {
@@ -87,45 +116,24 @@
 	// .hero__picture
 	&__picture {
 		position: absolute;
-		@include adaptiveValue("top", -150, 0);
-		left: toRem(0);
+		top: 0;
+		left: 0;
 		width: 100%;
-		height: 100%;
+		height: 140%;
 		z-index: -1;
+		pointer-events: none;
 	}
 	// .hero__img
 	&__img {
-		min-height: 100%;
 		width: 100%;
+		height: 100%;
 		object-fit: cover;
 		opacity: 0.9;
 	}
 }
-@keyframes fadeInUp {
-	0% {
-		translate: 0 100%;
-		opacity: 0;
-		scale: 0 0;
-	}
-	40% {
-		opacity: 0;
-	}
-	100% {
-		translate: 0 0%;
-		opacity: 1;
-		scale: 1 1;
-	}
-}
+
 // =======================================================================================================================
-// Trusted
-.page {
-	// .page__trusted
-	&__trusted {
-		@include adaptiveValue("margin-bottom", 35, 20);
-		position: relative;
-		z-index: 50;
-	}
-}
+// Block Trusted
 .trusted {
 	// .trusted__container
 	&__container {
@@ -164,12 +172,6 @@
 }
 // =======================================================================================================================
 // Section experience
-.page {
-	// .page__experience
-	&__experience {
-		@include adaptiveValue("margin-bottom", 90, 30);
-	}
-}
 .experience {
 	// .experience__container
 	&__container {
@@ -178,42 +180,40 @@
 	&__inner {
 		background-color: var(--dark-blue);
 		border-radius: toRem(39);
-		@include adaptiveValue("padding-left", 62, 15);
-		@media (width <= toEm(868)) {
-			padding-left: toRem(0);
-		}
 	}
 	// .experience__body
 	&__body {
 		display: flex;
-		row-gap: toRem(20);
+		flex-wrap: wrap;
 		align-items: center;
-		@include adaptiveValue("column-gap", 88, 20);
-		@media (width <= toEm(868)) {
-			flex-wrap: wrap;
-		}
+		row-gap: toRem(20);
+		@include adaptiveValue("column-gap", 88, 20, 0, $containerWidth, $tablet);
 	}
 	// .experience__content
 	&__content {
-		@include adaptiveValue("padding-block", 85, 20);
-		flex: 0 0 toRem(481);
+		align-self: center;
+		@include adaptiveValue("padding-top", 85, 30);
+		@include adaptiveValue("padding-bottom", 85, 10);
+		flex-basis: toRem(230);
+		flex-grow: 1;
+		max-width: toRem(543);
+		@include adaptiveValue("padding-left", 65, 15);
 		> * {
 			&:not(:last-child) {
 				margin-bottom: toRem(24);
 			}
 		}
-		@media (width <= toEm(868)) {
+		@media (width < toEm(510)) {
 			flex-basis: 100%;
-			@include adaptiveValue("padding-inline", 62, 15);
-		}
-		@media (width < toEm(565)) {
+			max-width: 100%;
+			padding-inline: toRem(15);
 			text-align: center;
 		}
 	}
 	// .experience__label
 	&__label {
-		@include adaptiveValue("font-size", 22, 14);
-		color: var(--violete-color);
+		@include adaptiveValue("font-size", 22, 14, 0, $containerWidth, $mobile);
+		color: var(--violete-light);
 	}
 	// .experience__title
 	&__title {
@@ -223,31 +223,29 @@
 	}
 	// .experience__figure
 	&__figure {
-		width: 100%;
-		align-self: stretch;
 		aspect-ratio: 569 / 636;
+		max-width: toRem(569);
+		flex-basis: toRem(230);
+		flex-grow: 1;
+		align-self: stretch;
+		border-radius: toRem(30);
+		overflow: hidden;
 	}
 	// .experience__picture
 	&__picture {
+		display: block;
+		height: 100%;
+		color: var(--white-color);
 	}
 	// .experience__img
 	&__img {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		border-radius: toRem(30);
 	}
 }
-// =======================================================================================================================
-
 // =======================================================================================================================
 // Section solution
-.page {
-	// .page__solution
-	&__solution {
-		@include adaptiveValue("margin-bottom", 60, 30);
-	}
-}
 .solution {
 	// .solution__container
 	&__container {
@@ -267,44 +265,36 @@
 	// .solution__items
 	&__items {
 		display: flex;
+		flex-wrap: wrap;
 		@include adaptiveValue("column-gap", 58, 20);
 		row-gap: toRem(20);
-		@media (max-width: toEm($mobile)) {
-			flex-wrap: wrap;
-		}
 	}
 	// .solution__item
 	&__item {
-		&:nth-child(1) {
-			flex: 0 1 toRem(487);
-			@media (max-width: toEm($mobile)) {
-				flex: 1 1 100%;
+		flex-basis: toRem(350);
+		flex-grow: 1;
+		max-width: toRem(487);
+		@media (width <= toEm(768)) {
+			max-width: 100%;
+		}
+		&--decor {
+			display: flex;
+			flex-direction: column;
+			gap: toRem(5);
+			user-select: none;
+			pointer-events: none;
+			@include adaptiveValue("font-size", 45, 24);
+			font-weight: 700;
+			line-height: 1.15;
+			&::before {
+				content: "E-learning";
+				opacity: 0.2;
+			}
+			&::after {
+				content: "Proofreading";
+				opacity: 0.12;
 			}
 		}
-		&:nth-child(2) {
-			flex: 1 1 auto;
-			> * {
-				&:not(:last-child) {
-					margin-bottom: toRem(4);
-				}
-			}
-		}
-	}
-	// .solution__learning
-	&__learning {
-		display: block;
-		font-weight: 700;
-		line-height: 1;
-		opacity: 0.15;
-		@include adaptiveValue("font-size", 45, 24);
-	}
-	// .solution__reading
-	&__reading {
-		display: block;
-		font-weight: 700;
-		@include adaptiveValue("font-size", 45, 24);
-		line-height: 1;
-		opacity: 0.07;
 	}
 	// .solution__text
 	&__text {
@@ -316,13 +306,7 @@
 	}
 }
 //========================================================================================================================
-// Proof
-.page {
-	// .page__proof
-	&__proof {
-		@include adaptiveValue("margin-bottom", 120, 30);
-	}
-}
+// Block Proof
 .proof {
 	// .proof__container
 	&__container {
@@ -354,13 +338,19 @@
 	}
 	// .proof__icon
 	&__icon {
+		display: flex;
+		flex: 0 0 toRem(50);
+		width: toRem(50);
+		height: toRem(50);
+		align-items: center;
+		justify-content: center;
 		flex-shrink: 0;
 	}
 	// .proof__body
 	&__body {
 		display: grid;
 		justify-items: center;
-		gap: toRem(6);
+		gap: toRem(5);
 		width: 100%;
 		@media (width > toEm(941)) {
 			justify-items: start;
@@ -368,13 +358,12 @@
 	}
 	// .proof__img
 	&__img {
-		@include adaptiveValue("width", 50, 38);
-		aspect-ratio: 1;
-		object-fit: cover;
+		@include adaptiveValue("width", 43, 38);
+		height: auto;
 	}
 	// .proof__label
 	&__label {
-		@include adaptiveValue("font-size", 20, 15);
+		@include adaptiveValue("font-size", 20, 14, 0, $containerWidth, $tablet);
 		font-weight: 700;
 		line-height: 1.2;
 		color: var(--violete-color);
@@ -396,12 +385,6 @@
 }
 //========================================================================================================================
 // Section partner
-.page {
-	// .page__partner
-	&__partner {
-		@include adaptiveValue("margin-bottom", 68, 30);
-	}
-}
 .partner {
 	// .partner__container
 	&__container {
@@ -416,6 +399,7 @@
 	&__body {
 		display: flex;
 		justify-content: space-between;
+		align-items: center;
 		@include adaptiveValue("gap", 37, 20);
 		@media (max-width: toEm($tablet)) {
 			flex-wrap: wrap;
@@ -433,18 +417,20 @@
 	// .partner__map
 	&__map {
 		position: relative;
-		right: toRem(0);
+		right: 0;
 		@include adaptiveValue("top", 30, 0);
 		aspect-ratio: 624 / 428;
 		width: 100%;
+		height: auto;
 	}
 	// .partner__figure
 	&__figure {
 		aspect-ratio: 624 / 333;
 		position: absolute;
 		top: toRem(30);
-		right: toRem(0);
+		right: 0;
 		width: 100%;
+		height: auto;
 	}
 	// .partner__picture
 	&__picture {
@@ -514,12 +500,6 @@
 }
 //========================================================================================================================
 // Section quality
-.page {
-	// .page__quality
-	&__quality {
-		@include adaptiveValue("margin-bottom", 140, 30);
-	}
-}
 .quality {
 	// .quality__container
 	&__container {
@@ -532,7 +512,7 @@
 		background-color: var(--dark-blue);
 		border-radius: toRem(30);
 		padding-inline: toRem(15);
-		@include adaptiveValue("padding-block", 70, 20);
+		@include adaptiveValue("padding-block", 70, 30);
 		> * {
 			&:not(:last-child) {
 				@include adaptiveValue("margin-bottom", 24, 20);
@@ -547,9 +527,13 @@
 	// .quality__label
 	&__label {
 		@include adaptiveValue("font-size", 20, 18);
-		color: var(--violete-color);
+		// color: var(--violete-color);
+		color: var(--violete-light);
 		line-height: 1.3;
 		text-align: center;
+		@media (max-width: toEm($mobile)) {
+			color: var(--violete-light);
+		}
 	}
 	// .quality__title
 	&__title {

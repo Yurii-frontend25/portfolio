@@ -5,16 +5,15 @@
 @use "fonts/font";
 @use "settings" as *;
 // =========================================
-// Pages
-@use "pages/index";
-// =========================================
 // Components
 @use "components";
+// =========================================
+// Pages
+@use "pages/index";
 // =========================================
 // Parts
 @use "header";
 @use "footer";
-// =========================================
 // =========================================
 @media (prefers-reduced-motion: no-preference) {
 	html {
@@ -26,7 +25,6 @@
 	padding-inline: toRem(math.div($containerPadding, 2));
 	margin: 0 auto;
 }
-
 // =========================================
 body {
 	font-family: var(--mainFont);
@@ -36,7 +34,7 @@ body {
 		touch-action: none;
 		overscroll-behavior: none;
 	}
-	overflow-x: hidden;
+	overflow-x: clip;
 }
 .wrapper {
 	display: flex;

@@ -13,18 +13,16 @@
 	&::before {
 		content: "";
 		position: absolute;
-		top: toRem(0);
-		left: toRem(0);
+		top: 0;
+		left: 0;
 		width: 100%;
 		height: 100%;
-		backdrop-filter: blur(0);
-		transition:
-			background-color 0.3s ease,
-			backdrop-filter 0.3s ease;
+		background-color: transparent;
+		transition: background-color 0.3s ease;
 	}
 	&.scroll::before {
-		background-color: rgba(#f5f7ff, 0.8);
-		backdrop-filter: blur(toRem(7));
+		background-color: color-mix(in srgb, var(--body-bg) 96%, transparent);
+		box-shadow: 0 toRem(4) toRem(20) rgba(0, 0, 0, 0.06);
 	}
 
 	// .header__container
@@ -73,6 +71,7 @@
 	z-index: 5;
 	// .logo__link
 	&__link {
+		border-radius: toRem(4);
 		&:focus-visible {
 			outline: toRem(2) solid var(--violete-color);
 			outline-offset: toRem(2);
@@ -80,7 +79,6 @@
 	}
 	// .logo__img-link
 	&__img-link {
-		// @include adaptiveValue("width", 166, 140);
 		@include adaptiveValue("height", 52, 42);
 		width: auto;
 		object-fit: contain;
@@ -133,8 +131,6 @@
 			row-gap: toRem(10);
 			font-size: toRem(22);
 			align-items: flex-start;
-
-			// Початковий стан пунктів (сховані та зміщені)
 			& li {
 				opacity: 0;
 				transform: translateX(-100%);
@@ -142,17 +138,14 @@
 					transform 0.3s ease,
 					opacity 0.3s ease;
 			}
-
 			// Коли меню відкрите — показуємо
 			.menu-open & li {
 				opacity: 1;
 				transform: translateX(0%);
 			}
-
 			// Цикл для затримки (для кожного наступного пункту +0.08s)
 			@for $i from 1 through 6 {
 				& li:nth-child(#{$i}) {
-					// transition-delay: #{0.08 + ($i * 0.08)}s;
 					transition-delay: #{$i * 0.08}s;
 				}
 			}
@@ -175,35 +168,6 @@
 		}
 	}
 }
-//========================================================================================================================
-// &__body {
-// 		@media (max-width: toEm($mobile)) {
-// 			position: fixed;
-// 			overflow: auto;
-// 			top: 0;
-// 			left: -100%;
-// 			width: 100%;
-// 			height: 100%;
-// 			padding: toRem(90) toRem(15) toRem(30) toRem(15);
-// 			transition: all 0.4s ease;
-// 			background-color: var(--white-color);
-// 			&::before {
-// 				content: "";
-// 				position: fixed;
-// 				top: 0;
-// 				left: -100%;
-// 				width: 100%;
-// 				background-color: var(--header-bg);
-// 				z-index: 5;
-// 				@include adaptiveValue("min-height", 97, 60);
-//             transition: left 0.4s ease;
-// 			}
-// 			.menu-open &,
-// 			.menu-open &::before {
-// 				left: 0;
-// 			}
-// 		}
-// 	}
 //Burger==================================================================================================================
 .icon-menu {
 	display: none;
