@@ -78,16 +78,19 @@
 		color: var(--dark-blue);
 		line-height: 1.66;
 		opacity: 0.75;
-		transition: color 0.3s ease;
+		transition:
+			color 0.3s ease,
+			opacity 0.3s ease;
 		border-radius: toRem(4);
 		@media (any-hover: hover) and (any-pointer: fine) {
 			&:hover {
-				color: var(--violete-color);
+				opacity: 1;
+				color: var(--violet-color);
 				text-decoration-line: underline;
 			}
 		}
 		&:focus-visible {
-			outline: toRem(2) solid var(--violete-color);
+			outline: toRem(2) solid var(--violet-color);
 			outline-offset: toRem(2);
 		}
 	}
@@ -147,34 +150,23 @@
 		border-radius: toRem(4);
 		transition: color 0.3s ease;
 		&:focus-visible {
-			outline: toRem(2) solid var(--violete-color);
+			outline: toRem(2) solid var(--violet-color);
 			outline-offset: toRem(4);
 			text-decoration-line: none;
 		}
 		@media (any-hover: hover) and (any-pointer: fine) {
 			&:hover {
-				color: var(--violete-color);
+				color: var(--violet-color);
 			}
 		}
 	}
-	// .contacts-footer__link-phone
+	// .contacts-footer__link-phone, .contacts-footer__link-email
 	&__link-phone,
 	&__link-email {
 		@include adaptiveValue("font-size", 18, 14, 0, $containerWidth, $tablet);
 		text-decoration-line: underline;
-		text-decoration-color: var(--violete-color);
+		text-decoration-color: var(--violet-color);
 		text-underline-offset: toRem(6);
 		text-decoration-thickness: toRem(1);
-		transition: color 0.3s ease;
-		border-radius: toRem(4);
-	}
-	// .contacts-footer__phone
-	&__phone {
-	}
-	// .contacts-footer__link-email
-	&__link-email {
-	}
-	// .contacts-footer__email
-	&__email {
 	}
 }

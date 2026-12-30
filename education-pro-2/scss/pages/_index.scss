@@ -29,10 +29,7 @@
 		}
 	}
 	&__img {
-		display: block;
-		// width: 100%;
-		height: auto;
-		// object-fit: cover;
+		height: 100%;
 	}
 	// .page__hero
 	&__hero {
@@ -75,16 +72,15 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		flex: 0 1 toRem(1026);
-		// position: relative;
-		// z-index: 10;
+		max-width: toRem(1026);
+		margin-inline: auto;
 		@include adaptiveValue("padding-top", 175, 90);
 		@media (min-width: toEm($mobileSmall)) {
 			text-align: center;
 		}
 		> * {
 			&:not(:last-child) {
-				@include adaptiveValue("margin-bottom", 24, 15);
+				margin-bottom: toRem(24);
 			}
 		}
 	}
@@ -92,12 +88,6 @@
 	&__title {
 		@media (min-width: toEm($mobileSmall)) {
 			text-wrap: balance;
-		}
-		@media (width <= toEm(1280)) {
-			&.title {
-				// text-shadow: toRem(0) toRem(0) toRem(6) rgba(0, 0, 0, 0.7);
-				// text-shadow: 0 toRem(2) toRem(12) rgba(24, 18, 38, 0.45);
-			}
 		}
 	}
 	// .hero__text
@@ -131,7 +121,6 @@
 		opacity: 0.9;
 	}
 }
-
 // =======================================================================================================================
 // Block Trusted
 .trusted {
@@ -166,7 +155,6 @@
 	// .trusted__img
 	&__img {
 		width: auto;
-		object-fit: contain;
 		@include adaptiveValue("height", 48, 30);
 	}
 }
@@ -191,7 +179,6 @@
 	}
 	// .experience__content
 	&__content {
-		align-self: center;
 		@include adaptiveValue("padding-top", 85, 30);
 		@include adaptiveValue("padding-bottom", 85, 10);
 		flex-basis: toRem(230);
@@ -213,7 +200,7 @@
 	// .experience__label
 	&__label {
 		@include adaptiveValue("font-size", 22, 14, 0, $containerWidth, $mobile);
-		color: var(--violete-light);
+		color: var(--violet-light);
 	}
 	// .experience__title
 	&__title {
@@ -250,9 +237,6 @@
 	// .solution__container
 	&__container {
 	}
-	// .solution__content
-	&__content {
-	}
 	// .solution__body
 	&__body {
 	}
@@ -288,11 +272,11 @@
 			line-height: 1.15;
 			&::before {
 				content: "E-learning";
-				opacity: 0.2;
+				opacity: 0.15;
 			}
 			&::after {
 				content: "Proofreading";
-				opacity: 0.12;
+				opacity: 0.07;
 			}
 		}
 	}
@@ -344,7 +328,6 @@
 		height: toRem(50);
 		align-items: center;
 		justify-content: center;
-		flex-shrink: 0;
 	}
 	// .proof__body
 	&__body {
@@ -366,7 +349,7 @@
 		@include adaptiveValue("font-size", 20, 14, 0, $containerWidth, $tablet);
 		font-weight: 700;
 		line-height: 1.2;
-		color: var(--violete-color);
+		color: var(--violet-color);
 		text-align: center;
 		@media (width > toEm(941)) {
 			text-align: left;
@@ -417,7 +400,6 @@
 	// .partner__map
 	&__map {
 		position: relative;
-		right: 0;
 		@include adaptiveValue("top", 30, 0);
 		aspect-ratio: 624 / 428;
 		width: 100%;
@@ -427,10 +409,9 @@
 	&__figure {
 		aspect-ratio: 624 / 333;
 		position: absolute;
-		top: toRem(30);
+		@include adaptiveValue("top", 30, 0);
 		right: 0;
 		width: 100%;
-		height: auto;
 	}
 	// .partner__picture
 	&__picture {
@@ -471,12 +452,12 @@
 			@include adaptiveValue("height", 34, 20);
 		}
 	}
-	// .list-partner__content{
+	// .list-partner__content
 	&__content {
 	}
 	// .list-partner__title
 	&__title {
-		color: var(--violete-color);
+		color: var(--violet-color);
 		@include adaptiveValue("font-size", 27, 20);
 		font-weight: 700;
 		line-height: 1;
@@ -486,7 +467,7 @@
 	}
 	// .list-partner__text
 	&__text {
-		@include adaptiveValue("font-size", 12, 12);
+		font-size: toRem(12);
 		max-width: toRem(487);
 		> p {
 			&:not(:last-child) {
@@ -509,6 +490,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
+		text-align: center;
 		background-color: var(--dark-blue);
 		border-radius: toRem(30);
 		padding-inline: toRem(15);
@@ -520,20 +502,14 @@
 		}
 		@media (max-width: toEm($mobile)) {
 			margin-inline: toRem(-15);
-			padding-inline: toRem(15);
 			border-radius: 0;
 		}
 	}
 	// .quality__label
 	&__label {
 		@include adaptiveValue("font-size", 20, 18);
-		// color: var(--violete-color);
-		color: var(--violete-light);
+		color: var(--violet-light);
 		line-height: 1.3;
-		text-align: center;
-		@media (max-width: toEm($mobile)) {
-			color: var(--violete-light);
-		}
 	}
 	// .quality__title
 	&__title {
