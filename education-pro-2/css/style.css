@@ -672,6 +672,22 @@ label {
   }
 }
 
+@media (min-width: 76.875em) {
+  [id]:not(#top) {
+    scroll-margin-top: 115px;
+  }
+}
+@media (min-width: 20em) and (max-width: 76.875em) {
+  [id]:not(#top) {
+    scroll-margin-top: clamp( 75px , 60.9340659341px  +  4.3956043956vw , 115px );
+  }
+}
+@media (max-width: 20em) {
+  [id]:not(#top) {
+    scroll-margin-top: 75px;
+  }
+}
+
 .hero {
   position: relative;
 }
