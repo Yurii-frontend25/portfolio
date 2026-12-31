@@ -76,7 +76,7 @@
 	&__link {
 		border-radius: toRem(4);
 		&:focus-visible {
-			outline: toRem(2) solid var(--violete-color);
+			outline: toRem(2) solid var(--violet-color);
 			outline-offset: toRem(2);
 		}
 	}
@@ -163,10 +163,6 @@
 		@include adaptiveValue("font-size", 16, 14);
 		@media (width <= toEm(830)) {
 			font-size: toRem(20);
-		}
-		&:focus-visible {
-			outline: toRem(2) solid var(--violete-color);
-			outline-offset: toRem(2);
 		}
 	}
 }

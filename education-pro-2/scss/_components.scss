@@ -167,6 +167,10 @@
 	display: inline-block;
 	transition: color 0.3s ease;
 	border-radius: toRem(4);
+	&:focus-visible {
+		outline: toRem(2) solid var(--violet-color);
+		outline-offset: toRem(2);
+	}
 	&::before {
 		content: "";
 		position: absolute;
@@ -182,7 +186,6 @@
 	@media (any-hover: hover) and (any-pointer: fine) {
 		&:hover {
 			color: var(--violet-color);
-
 			&::before {
 				transform: scale(1, 1);
 				transform-origin: left;
