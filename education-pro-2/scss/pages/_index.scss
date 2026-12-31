@@ -5,31 +5,31 @@
 // Pages
 .page {
 	position: relative;
-	&__picture {
+	&::before,
+	&::after {
+		content: "";
 		position: absolute;
 		z-index: -1;
 		pointer-events: none;
-		&--orange {
-			top: 22%;
-			left: 0;
-			.page__img {
-				width: toRem(630);
-			}
-		}
-		&--violet {
-			bottom: -15%;
-			right: 0;
-			.page__img {
-				width: toRem(750);
-			}
-			@media (width < toEm(768)) {
-				bottom: -8%;
-				opacity: 0.75;
-			}
+		background-repeat: no-repeat;
+		background-size: 100% 100%;
+		@media (width < toEm(992)) {
+			opacity: 0.3;
 		}
 	}
-	&__img {
-		height: 100%;
+	&::before {
+		top: 15%;
+		left: 0;
+		width: toRem(630);
+		height: 70%;
+		background-image: url("../img/spot-01.webp");
+	}
+	&::after {
+		top: 63%;
+		right: 0;
+		width: toRem(750);
+		height: 50%;
+		background-image: url("../img/spot-02.webp");
 	}
 	// .page__hero
 	&__hero {
