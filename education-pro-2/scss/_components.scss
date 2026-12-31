@@ -138,11 +138,12 @@
 			line-height: 1.4;
 		}
 	}
-	&--white {
-		@include adaptiveValue("font-size", 36, 28);
+	&--white,
+	&--mixed-dark {
+		@include adaptiveValue("font-size", 36, 20);
 	}
 	&--mixed-big {
-		@include adaptiveValue("font-size", 45, 28);
+		@include adaptiveValue("font-size", 45, 20, 0, $containerWidth, $mobile);
 		color: var(--dark-blue);
 		strong {
 			color: var(--violet-color);
@@ -151,7 +152,6 @@
 	&--mixed-dark {
 		color: var(--dark-blue);
 		text-align: center;
-		@include adaptiveValue("font-size", 36, 28);
 		strong {
 			color: var(--violet-color);
 		}

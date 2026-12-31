@@ -432,18 +432,18 @@ label {
   }
 }
 @media (min-width: 76.875em) {
-  .title--white {
+  .title--white, .title--mixed-dark {
     font-size: 36px;
   }
 }
 @media (min-width: 20em) and (max-width: 76.875em) {
-  .title--white {
-    font-size: clamp( 28px , 25.1868131868px  +  0.8791208791vw , 36px );
+  .title--white, .title--mixed-dark {
+    font-size: clamp( 20px , 14.3736263736px  +  1.7582417582vw , 36px );
   }
 }
 @media (max-width: 20em) {
-  .title--white {
-    font-size: 28px;
+  .title--white, .title--mixed-dark {
+    font-size: 20px;
   }
 }
 @media (min-width: 76.875em) {
@@ -451,14 +451,14 @@ label {
     font-size: 45px;
   }
 }
-@media (min-width: 20em) and (max-width: 76.875em) {
+@media (min-width: 47.99875em) and (max-width: 76.875em) {
   .title--mixed-big {
-    font-size: clamp( 28px , 22.021978022px  +  1.8681318681vw , 45px );
+    font-size: clamp( 20px , -21.5555603654px  +  5.4110211679vw , 45px );
   }
 }
-@media (max-width: 20em) {
+@media (max-width: 47.99875em) {
   .title--mixed-big {
-    font-size: 28px;
+    font-size: 20px;
   }
 }
 .title--mixed-big {
@@ -470,21 +470,6 @@ label {
 .title--mixed-dark {
   color: var(--dark-blue);
   text-align: center;
-}
-@media (min-width: 76.875em) {
-  .title--mixed-dark {
-    font-size: 36px;
-  }
-}
-@media (min-width: 20em) and (max-width: 76.875em) {
-  .title--mixed-dark {
-    font-size: clamp( 28px , 25.1868131868px  +  0.8791208791vw , 36px );
-  }
-}
-@media (max-width: 20em) {
-  .title--mixed-dark {
-    font-size: 28px;
-  }
 }
 .title--mixed-dark strong {
   color: var(--violet-color);
@@ -1075,7 +1060,7 @@ label {
   -webkit-column-gap: 1.3125rem;
      -moz-column-gap: 1.3125rem;
           column-gap: 1.3125rem;
-  row-gap: 0.625rem;
+  row-gap: 0.9375rem;
 }
 .proof__card {
   display: -webkit-box;
@@ -1416,12 +1401,12 @@ label {
 }
 @media (min-width: 20em) and (max-width: 76.875em) {
   .list-partner__title {
-    font-size: clamp( 20px , 17.5384615385px  +  0.7692307692vw , 27px );
+    font-size: clamp( 16px , 12.1318681319px  +  1.2087912088vw , 27px );
   }
 }
 @media (max-width: 20em) {
   .list-partner__title {
-    font-size: 20px;
+    font-size: 16px;
   }
 }
 .list-partner__title {
