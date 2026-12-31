@@ -532,7 +532,7 @@ label {
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
-@media (width < 62em) {
+@media (width < 64em) {
   .page::before, .page::after {
     opacity: 0.3;
   }
