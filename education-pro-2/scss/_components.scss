@@ -46,6 +46,7 @@
 	}
 	&:focus-visible::before {
 		transform: scale(1, 1);
+		transition: transform 0.3s ease;
 	}
 	@media (any-hover: hover) and (any-pointer: fine) {
 		&:hover {
@@ -185,7 +186,6 @@
 	}
 	@media (any-hover: hover) and (any-pointer: fine) {
 		&:hover {
-			color: var(--violet-color);
 			&::before {
 				transform: scale(1, 1);
 				transform-origin: left;

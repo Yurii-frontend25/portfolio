@@ -132,7 +132,7 @@
 		flex-wrap: wrap;
 		justify-content: center;
 		align-items: center;
-		color: var(--black-color);
+
 		row-gap: toRem(5);
 		@include adaptiveValue("column-gap", 30, 10);
 		@media (width <= toEm(830)) {
@@ -158,9 +158,15 @@
 	}
 	// .menu__link
 	&__link {
+		color: var(--black-color);
 		line-height: 1.5;
 		text-transform: uppercase;
 		@include adaptiveValue("font-size", 16, 14);
+		@media (any-hover: hover) and (any-pointer: fine) {
+			&:hover {
+				color: var(--violet-color);
+			}
+		}
 		@media (width <= toEm(830)) {
 			font-size: toRem(20);
 		}

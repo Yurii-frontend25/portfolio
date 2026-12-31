@@ -203,6 +203,10 @@ label {
   -webkit-transform: scale(1, 1);
       -ms-transform: scale(1, 1);
           transform: scale(1, 1);
+  -webkit-transition: -webkit-transform 0.3s ease;
+  transition: -webkit-transform 0.3s ease;
+  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, -webkit-transform 0.3s ease;
 }
 @media (any-hover: hover) and (any-pointer: fine) {
   .btn:hover {
@@ -511,9 +515,6 @@ label {
           transform-origin: right;
 }
 @media (any-hover: hover) and (any-pointer: fine) {
-  .link:hover {
-    color: var(--violet-color);
-  }
   .link:hover::before {
     -webkit-transform: scale(1, 1);
         -ms-transform: scale(1, 1);
@@ -1742,7 +1743,6 @@ label {
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center;
-  color: var(--black-color);
   row-gap: 0.3125rem;
 }
 @media (min-width: 76.875em) {
@@ -1797,6 +1797,7 @@ label {
   }
 }
 .menu__link {
+  color: var(--black-color);
   line-height: 1.5;
   text-transform: uppercase;
 }
@@ -1813,6 +1814,11 @@ label {
 @media (max-width: 20em) {
   .menu__link {
     font-size: 14px;
+  }
+}
+@media (any-hover: hover) and (any-pointer: fine) {
+  .menu__link:hover {
+    color: var(--violet-color);
   }
 }
 @media (width <= 51.875em) {
